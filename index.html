@@ -250,25 +250,32 @@ async function initCloud(){
 
 /* ---------- озвучка ---------- */
 let T=null,daVoice=null,daVoices=[];
+const badVoices=new Set();
 function pickVoice(){try{daVoices=speechSynthesis.getVoices().filter(x=>/^da/i.test(x.lang));
  const want=S.set.voice&&S.set.voice!=='claude'?daVoices.find(x=>x.name===S.set.voice):null;
- daVoice=want||daVoices.find(x=>/natural|online|neural/i.test(x.name))||daVoices[0]||null}catch(e){}}
+ const ok=daVoices.filter(x=>!badVoices.has(x.name));daVoice=(want&&!badVoices.has(want.name)?want:null)||ok.find(x=>/natural|online|neural/i.test(x.name))||ok[0]||null}catch(e){}}
 try{pickVoice();speechSynthesis.onvoiceschanged=()=>{pickVoice();if(!sess&&location.hash==='#progress')vProg()}}catch(e){}
 const hasAudio=()=>!!T||!!daVoice;
 let spkT=null,spkU=null;
-function webSpeak(t,rate){if(!daVoice){toast('В этом браузере нет датского голоса');return}
+function webSpeak(t,rate,slow,retry){if(!daVoice){if(!playRec(t,slow,true)&&!(T&&!retry&&claudeSpeak(t,rate)))toast('В этом браузере нет датского голоса');return}
  try{clearTimeout(spkT);const busy=speechSynthesis.speaking||speechSynthesis.pending;if(busy)speechSynthesis.cancel();
-  spkT=setTimeout(()=>{const u=new SpeechSynthesisUtterance(t);u.voice=daVoice;u.lang=daVoice.lang;u.rate=rate;u.volume=1;
-   spkU=u;u.onend=u.onerror=()=>{if(spkU===u)spkU=null};speechSynthesis.speak(u)},busy?150:0)}catch(e){}}
+  spkT=setTimeout(()=>{const v=daVoice,u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=rate;u.volume=1;let started=false,done=false;
+   /* голос молчит (бывает с онлайн-голосами Edge) — помечаем его и переключаемся на запасной */
+   const fail=()=>{if(done||started)return;done=true;clearTimeout(wd);try{speechSynthesis.cancel()}catch(e){}badVoices.add(v.name);pickVoice();
+    if(retry)return;if(playRec(t,slow,true))return;if(T&&claudeSpeak(t,rate))return;if(daVoice)webSpeak(t,rate,slow,true);else toast('Голос браузера не отвечает')};
+   const wd=setTimeout(fail,2500);
+   spkU=u;u.onstart=()=>{started=true;clearTimeout(wd)};u.onend=()=>{started=true;clearTimeout(wd);if(spkU===u)spkU=null};
+   u.onerror=e=>{if(e&&(e.error==='interrupted'||e.error==='canceled'))return;fail()};speechSynthesis.speak(u)},busy?150:0)}catch(e){}}
+function claudeSpeak(t,rate){if(!T)return false;T.speak(t,{language:'da',rate}).catch(()=>{});return true}
 const isNat=v=>!!v&&/natural|online|neural/i.test(v.name);
 function useSys(){if(!daVoice)return false;if(S.set.voice==='claude')return !T;if(S.set.voice)return true;return isNat(daVoice)||!T}
 let AUD={},audEl=null;
 try{fetch('audio/manifest.json').then(r=>r.ok?r.json():{}).then(j=>{if(j&&typeof j==='object')AUD=j}).catch(()=>{})}catch(e){}
-function playRec(t,slow){const f=AUD[t];if(!f||S.set.voice||isNat(daVoice))return false;try{if(audEl)audEl.pause();try{speechSynthesis.cancel()}catch(e){}
+function playRec(t,slow,force){const f=AUD[t];if(!f||(!force&&(S.set.voice||isNat(daVoice))))return false;try{if(audEl)audEl.pause();try{speechSynthesis.cancel()}catch(e){}
  audEl=new Audio('audio/'+encodeURIComponent(f));audEl.preservesPitch=true;audEl.playbackRate=slow?0.75:Math.min(1.2,Math.max(0.7,S.set.rate/0.9));
  audEl.play().catch(()=>{});return true}catch(e){return false}}
 function speak(t,slow){const rate=slow?0.7:S.set.rate;if(playRec(t,slow))return;
- if(useSys()){webSpeak(t,rate);return}
+ if(useSys()){webSpeak(t,rate,slow);return}
  if(T){T.speak(t,{language:'da',rate}).catch(e=>{const c=e&&e.code;if(c==='not_granted'||c==='capability_disabled'||c==='capability_removed'){T=null;webSpeak(t,rate)}});return}
  webSpeak(t,rate)}
 
