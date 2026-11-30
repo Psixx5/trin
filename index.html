@@ -258,23 +258,25 @@ try{pickVoice();speechSynthesis.onvoiceschanged=()=>{pickVoice();if(!sess&&locat
 const hasAudio=()=>!!T||!!daVoice;
 let spkT=null,spkU=null;
 const DIAG=[];function diag(m){DIAG.push(new Date().toLocaleTimeString('ru-RU')+'  '+m);if(DIAG.length>14)DIAG.shift();const e=document.getElementById('diag');if(e)e.textContent=DIAG.join('\n')}
-let natFails={};
-function webSpeak(t,rate,slow,retry){if(!daVoice){if(!playRec(t,slow,true)&&!(T&&!retry&&claudeSpeak(t,rate)))toast('В этом браузере нет датского голоса');return}
+let natFails={},natPlain=false;try{natPlain=localStorage.getItem('trin-natplain')==='1'}catch(e){}
+function webSpeak(t,rate,slow,retry,plain){if(!daVoice){if(!playRec(t,slow,true)&&!(T&&!retry&&claudeSpeak(t,rate)))toast('В этом браузере нет датского голоса');return}
  try{clearTimeout(spkT);const v=daVoice,nat=isNat(v),busy=speechSynthesis.speaking||speechSynthesis.pending;
   /* онлайн-голоса Edge после cancel() иногда замолкают — для них не прерываем, а ставим в очередь */
   if(busy&&!nat)speechSynthesis.cancel();
-  spkT=setTimeout(()=>{const u=new SpeechSynthesisUtterance(t),t0=Date.now();u.voice=v;u.lang=v.lang;u.rate=rate;u.volume=1;let started=false,done=false;
+  spkT=setTimeout(()=>{const u=new SpeechSynthesisUtterance(t),t0=Date.now(),pl=nat&&(plain||natPlain);u.voice=v;if(!pl){u.lang=v.lang;u.rate=rate;u.volume=1}let started=false,done=false;
    const explicit=S.set.voice===v.name;
-   diag('Говорю «'+t+'» голосом '+v.name+(v.localService===false?' (онлайн)':' (на компьютере)'));
+   diag('Говорю «'+t+'» голосом '+v.name+(v.localService===false?' (онлайн)':' (на компьютере)')+(pl?', без доп. параметров':''));
    const fail=why=>{if(done||started)return;done=true;clearTimeout(wd);diag('Голос не ответил: '+why);
     if(!nat)try{speechSynthesis.cancel()}catch(e){}
     if(explicit){toast('Голос «'+v.name.replace(/^Microsoft\s+/,'')+'» не ответил ('+why+')');return}
     natFails[v.name]=(natFails[v.name]||0)+1;if(!nat||natFails[v.name]>=2){badVoices.add(v.name);pickVoice()}
     if(retry)return;if(playRec(t,slow,true))return;if(T&&claudeSpeak(t,rate))return;if(daVoice&&daVoice!==v)webSpeak(t,rate,slow,true);else toast('Голос браузера не отвечает')};
    const wd=setTimeout(()=>fail('нет звука за '+(nat?8:3)+' с'),nat?8000:3000);
-   spkU=u;u.onstart=()=>{started=true;clearTimeout(wd);natFails[v.name]=0;diag('Начал говорить через '+(Date.now()-t0)+' мс')};
+   spkU=u;u.onstart=()=>{started=true;clearTimeout(wd);natFails[v.name]=0;if(pl&&!natPlain){natPlain=true;try{localStorage.setItem('trin-natplain','1')}catch(e){}}diag('Начал говорить через '+(Date.now()-t0)+' мс')};
    u.onend=()=>{if(!started)diag('Закончил без начала (Edge не прислал start)');started=true;clearTimeout(wd);if(spkU===u)spkU=null};
-   u.onerror=e=>{const c=e&&e.error||'?';diag('Ошибка голоса: '+c);if(c==='interrupted'||c==='canceled')return;fail('ошибка '+c)};speechSynthesis.speak(u)},busy&&!nat?150:0)}catch(e){diag('Сбой: '+(e&&e.message||e))}}
+   u.onerror=e=>{const c=e&&e.error||'?';diag('Ошибка голоса: '+c);if(c==='interrupted'||c==='canceled')return;
+   if(nat&&!pl&&!done&&!started){done=true;clearTimeout(wd);diag('Пробую ещё раз без скорости и языка');webSpeak(t,rate,slow,retry,true);return}
+   fail('ошибка '+c)};speechSynthesis.speak(u)},busy&&!nat?150:0)}catch(e){diag('Сбой: '+(e&&e.message||e))}}
 function claudeSpeak(t,rate){if(!T)return false;T.speak(t,{language:'da',rate}).catch(()=>{});return true}
 const isNat=v=>!!v&&/natural|online|neural/i.test(v.name);
 function useSys(){if(!daVoice)return false;if(S.set.voice==='claude')return !T;if(S.set.voice)return true;return isNat(daVoice)||!T}
