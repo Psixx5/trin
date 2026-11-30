@@ -257,15 +257,24 @@ function pickVoice(){try{daVoices=speechSynthesis.getVoices().filter(x=>/^da/i.t
 try{pickVoice();speechSynthesis.onvoiceschanged=()=>{pickVoice();if(!sess&&location.hash==='#progress')vProg()}}catch(e){}
 const hasAudio=()=>!!T||!!daVoice;
 let spkT=null,spkU=null;
+const DIAG=[];function diag(m){DIAG.push(new Date().toLocaleTimeString('ru-RU')+'  '+m);if(DIAG.length>14)DIAG.shift();const e=document.getElementById('diag');if(e)e.textContent=DIAG.join('\n')}
+let natFails={};
 function webSpeak(t,rate,slow,retry){if(!daVoice){if(!playRec(t,slow,true)&&!(T&&!retry&&claudeSpeak(t,rate)))toast('В этом браузере нет датского голоса');return}
- try{clearTimeout(spkT);const busy=speechSynthesis.speaking||speechSynthesis.pending;if(busy)speechSynthesis.cancel();
-  spkT=setTimeout(()=>{const v=daVoice,u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=rate;u.volume=1;let started=false,done=false;
-   /* голос молчит (бывает с онлайн-голосами Edge) — помечаем его и переключаемся на запасной */
-   const fail=()=>{if(done||started)return;done=true;clearTimeout(wd);try{speechSynthesis.cancel()}catch(e){}badVoices.add(v.name);pickVoice();
-    if(retry)return;if(playRec(t,slow,true))return;if(T&&claudeSpeak(t,rate))return;if(daVoice)webSpeak(t,rate,slow,true);else toast('Голос браузера не отвечает')};
-   const wd=setTimeout(fail,2500);
-   spkU=u;u.onstart=()=>{started=true;clearTimeout(wd)};u.onend=()=>{started=true;clearTimeout(wd);if(spkU===u)spkU=null};
-   u.onerror=e=>{if(e&&(e.error==='interrupted'||e.error==='canceled'))return;fail()};speechSynthesis.speak(u)},busy?150:0)}catch(e){}}
+ try{clearTimeout(spkT);const v=daVoice,nat=isNat(v),busy=speechSynthesis.speaking||speechSynthesis.pending;
+  /* онлайн-голоса Edge после cancel() иногда замолкают — для них не прерываем, а ставим в очередь */
+  if(busy&&!nat)speechSynthesis.cancel();
+  spkT=setTimeout(()=>{const u=new SpeechSynthesisUtterance(t),t0=Date.now();u.voice=v;u.lang=v.lang;u.rate=rate;u.volume=1;let started=false,done=false;
+   const explicit=S.set.voice===v.name;
+   diag('Говорю «'+t+'» голосом '+v.name+(v.localService===false?' (онлайн)':' (на компьютере)'));
+   const fail=why=>{if(done||started)return;done=true;clearTimeout(wd);diag('Голос не ответил: '+why);
+    if(!nat)try{speechSynthesis.cancel()}catch(e){}
+    if(explicit){toast('Голос «'+v.name.replace(/^Microsoft\s+/,'')+'» не ответил ('+why+')');return}
+    natFails[v.name]=(natFails[v.name]||0)+1;if(!nat||natFails[v.name]>=2){badVoices.add(v.name);pickVoice()}
+    if(retry)return;if(playRec(t,slow,true))return;if(T&&claudeSpeak(t,rate))return;if(daVoice&&daVoice!==v)webSpeak(t,rate,slow,true);else toast('Голос браузера не отвечает')};
+   const wd=setTimeout(()=>fail('нет звука за '+(nat?8:3)+' с'),nat?8000:3000);
+   spkU=u;u.onstart=()=>{started=true;clearTimeout(wd);natFails[v.name]=0;diag('Начал говорить через '+(Date.now()-t0)+' мс')};
+   u.onend=()=>{if(!started)diag('Закончил без начала (Edge не прислал start)');started=true;clearTimeout(wd);if(spkU===u)spkU=null};
+   u.onerror=e=>{const c=e&&e.error||'?';diag('Ошибка голоса: '+c);if(c==='interrupted'||c==='canceled')return;fail('ошибка '+c)};speechSynthesis.speak(u)},busy&&!nat?150:0)}catch(e){diag('Сбой: '+(e&&e.message||e))}}
 function claudeSpeak(t,rate){if(!T)return false;T.speak(t,{language:'da',rate}).catch(()=>{});return true}
 const isNat=v=>!!v&&/natural|online|neural/i.test(v.name);
 function useSys(){if(!daVoice)return false;if(S.set.voice==='claude')return !T;if(S.set.voice)return true;return isNat(daVoice)||!T}
@@ -656,6 +665,7 @@ function vProg(){const s=stat(),n=level(),T0=topics(),st=(S.last===today()||S.la
   <div><label><input type="checkbox" id="skm" ${S.set.keepMic===true?'checked':''}> Держать микрофон включённым</label><div class="note">Обычно не нужно: сайт и так помнит разрешение. Если озвучка рвётся — выключи.</div></div>`:''}
   <div><button class="btn" id="reset">Сбросить прогресс</button><div class="note">Свои слова останутся</div></div>
   <div><button class="btn" id="exp">Перенести прогресс</button><div class="note">Между онлайн-версией и файлом</div></div></div>
+  <details style="margin-top:8px"><summary>Диагностика озвучки</summary><p class="note">Нажми «Проверить голос» и пришли скриншот этого блока, если что-то не так. Голоса браузера: ${esc(daVoices.map(v=>v.name+(v.localService===false?' [онлайн]':'')).join('; ')||'нет датских')}</p><pre id="diag" style="white-space:pre-wrap;font-size:13px;background:var(--soft);padding:10px;border-radius:10px;min-height:40px">${esc(DIAG.join('\n'))}</pre></details>
   <p class="note">Озвучка: ${Object.keys(AUD).length&&!S.set.voice&&!isNat(daVoice)?'записанный датский голос Piper для встроенных слов, для своих — '+(useSys()?'голос системы':'голос не найден'):useSys()?'датский голос системы ('+esc(daVoice.name)+')':T?'голос Claude':'датский голос не найден'}. Произношение: ${REC==='whisper'?'Whisper на компьютере, датский':REC==='web'?'датское распознавание браузера (если не сработает — Whisper)':REC==='dict'?'распознавание Claude на английском, сравнение по звучанию':'самопроверка'}.</p></div>`;
  $('#sg').onchange=e=>{S.set.goal=+e.target.value;save();updTop()};
  $('#sr').oninput=e=>{S.set.rate=+e.target.value;$('#srv').textContent=S.set.rate};$('#sr').onchange=save;
