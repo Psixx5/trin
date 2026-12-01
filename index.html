@@ -576,7 +576,7 @@ async function whisperListen(onPart,onLive){recEng='whisper';let st;
  try{st=await getMic()}catch(e){throw{code:'not-allowed'}}
  ensureModel().catch(()=>{});
  const {blob,spoke}=await recordUtterance(st,()=>onLive());releaseMic();
- if(blob.size){if(mineURL)URL.revokeObjectURL(mineURL);mineURL=URL.createObjectURL(blob);showMine()}
+ if(blob.size){lastBlob=blob;if(mineURL)URL.revokeObjectURL(mineURL);mineURL=URL.createObjectURL(blob);showMine()}
  if(!spoke){recWhy='no-speech';return[]}
  onLive('busy');const audio=await toPCM(blob);
  if(!wReady||wStatus.indexOf('готов')<0){const iv=setInterval(()=>onLive(wStatus),300);try{await ensureModel()}finally{clearInterval(iv)}}
@@ -597,7 +597,7 @@ const sim=(a,b)=>!a||!b?0:1-lev(a,b)/Math.max(a.length,b.length);
 function checkTyped(inp,w){const a=norm(inp),b=norm(w.da);if(!a)return{ok:false};if(a===b)return{ok:true};
  if(loose(inp)===loose(w.da))return{ok:true,msg:'Верно, но обрати внимание на буквы æ ø å'};
  if(b.length>=5&&lev(a,b)===1)return{ok:true,msg:'Почти! Опечатка: правильно «'+w.da+'»'};return{ok:false}}
-function phon(s){let x=loose(s).replace(/\s+/g,'');
+function phon(s){let x=loose(s).replace(/\bhv/g,'v').replace(/\bhj/g,'j').replace(/([nlr])d\b/g,'$1').replace(/([aeiouy])g\b/g,'$1').replace(/ige\b/g,'ie').replace(/\s+/g,'');
  x=x.replace(/gh/g,'').replace(/wh/g,'h').replace(/([bcdfgkpst])w/g,'$1u').replace(/^[jy](?=[aeiou])/,'J').replace(/w(?=[aeiou])/g,'v').replace(/w/g,'u').replace(/ph/g,'f').replace(/ck/g,'k').replace(/[cq]/g,'k').replace(/x/g,'ks').replace(/w/g,'v').replace(/z/g,'s').replace(/[jy]/g,'i')
   .replace(/d/g,'t').replace(/b/g,'p').replace(/g/g,'k').replace(/(.)h/g,'$1').replace(/[aeiou]+/g,'a').replace(/(.)\1+/g,'$1');return x}
 const NUMS={1:'en',2:'to',3:'tre',4:'fire',5:'fem',6:'seks',7:'syv',8:'otte',9:'ni',10:'ti',20:'tyve',50:'halvtreds',100:'hundrede'};
@@ -623,6 +623,38 @@ function modal(html,btns){return new Promise(res=>{const m=document.createElemen
  m.innerHTML=`<div class="card pop" role="dialog" aria-modal="true">${html}<div class="row">${btns.map((b,i)=>`<button class="btn ${b[1]||''}" data-i="${i}">${esc(b[0])}</button>`).join('')}</div></div>`;
  m.onclick=e=>{const b=e.target.closest('[data-i]');if(b||e.target===m){m.remove();res(b?+b.dataset.i:-1)}};document.body.appendChild(m);m.querySelector('[data-i]').focus()})}
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- сравнение с образцом: MFCC + DTW (откалибровано на записях Mathias/Piper) ---------- */
+const AF=(()=>{const NF=512,HOP=160,WIN=400,NM=26,NC=13,SRr=16000;
+ const hz2m=x=>2595*Math.log10(1+x/700),m2hz=m=>700*(10**(m/2595)-1),lo=hz2m(80),hi=hz2m(7600);
+ const bins=[...Array(NM+2)].map((_,i)=>Math.floor((NF+1)*m2hz(lo+(hi-lo)*i/(NM+1))/SRr));
+ const FB=[];for(let i=1;i<=NM;i++){const row=new Float32Array(NF/2+1),l=bins[i-1],c=bins[i],r=bins[i+1];for(let k=l;k<c;k++)row[k]=(k-l)/Math.max(1,c-l);for(let k=c;k<r;k++)row[k]=(r-k)/Math.max(1,r-c);FB.push(row)}
+ const DCT=[...Array(NC)].map((_,k)=>Float32Array.from({length:NM},(_,n)=>Math.cos(Math.PI*k*(n+0.5)/NM)));
+ const HAM=Float32Array.from({length:WIN},(_,i)=>0.54-0.46*Math.cos(2*Math.PI*i/(WIN-1)));
+ function fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){let t=re[i];re[i]=re[j];re[j]=t;t=im[i];im[i]=im[j];im[j]=t}}
+  for(let len=2;len<=n;len<<=1){const a=-2*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a),hl=len>>1;for(let i=0;i<n;i+=len){let cr=1,ci=0;for(let j=0;j<hl;j++){const p=i+j,q=p+hl,vr=re[q]*cr-im[q]*ci,vi=re[q]*ci+im[q]*cr;re[q]=re[p]-vr;im[q]=im[p]-vi;re[p]+=vr;im[p]+=vi;const t=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=t}}}}
+ function feats(x){const fr=[];for(let i=0;i+WIN<x.length;i+=HOP)fr.push(i);if(!fr.length)return null;
+  const e=fr.map(i=>{let s=0;for(let k=0;k<WIN;k++)s+=x[i+k]*x[i+k];return Math.sqrt(s/WIN)});let mx=0;for(const v of e)if(v>mx)mx=v;const thr=Math.max(mx*0.06,1e-3);
+  let a=-1,b=-1;for(let f=0;f<e.length;f++)if(e[f]>thr){if(a<0)a=f;b=f}if(a<0)return null;
+  const F=[],re=new Float64Array(NF),im=new Float64Array(NF),p=new Float64Array(NF/2+1);
+  for(let f=a;f<=b;f++){const i=fr[f];re.fill(0);im.fill(0);re[0]=x[i]*HAM[0];for(let k=1;k<WIN;k++)re[k]=(x[i+k]-0.97*x[i+k-1])*HAM[k];fft(re,im);
+   for(let k=0;k<=NF/2;k++)p[k]=re[k]*re[k]+im[k]*im[k];
+   const m=FB.map(row=>{let s=0;for(let k=0;k<row.length;k++)s+=row[k]*p[k];return Math.log(s+1e-10)});
+   const c=[];for(let k=1;k<NC;k++){let s=0;for(let n=0;n<NM;n++)s+=DCT[k][n]*m[n];c.push(s)}F.push(c)}
+  for(let d=0;d<NC-1;d++){let mu=0;for(const r of F)mu+=r[d];mu/=F.length;let v=0;for(const r of F)v+=(r[d]-mu)**2;const sd=Math.sqrt(v/F.length)+1e-6;for(const r of F)r[d]=(r[d]-mu)/sd}
+  return F}
+ function dtw(A,B){const n=A.length,m=B.length,band=Math.max(Math.abs(n-m)+5,Math.floor(0.4*Math.max(n,m)));let prev=new Float64Array(m+1).fill(Infinity);prev[0]=0;
+  for(let i=1;i<=n;i++){const cur=new Float64Array(m+1).fill(Infinity),c0=Math.floor(i*m/n),l=Math.max(1,c0-band),r=Math.min(m,c0+band);
+   for(let j=l;j<=r;j++){let s=0;const x=A[i-1],y=B[j-1];for(let d=0;d<x.length;d++)s+=(x[d]-y[d])**2;cur[j]=Math.sqrt(s)+Math.min(prev[j],cur[j-1],prev[j-1])}prev=cur}
+  return prev[m]/(n+m)}
+ return{feats,dtw}})();
+const refCache={};
+async function refFeats(t){if(refCache[t])return refCache[t];if(!AC16)AC16=new AudioContext({sampleRate:16000});
+ const r=await fetch('audio/'+encodeURIComponent(AUD[t]));const d=await AC16.decodeAudioData(await r.arrayBuffer());
+ const x=new Float32Array(d.length);for(let c=0;c<d.numberOfChannels;c++){const y=d.getChannelData(c);for(let i=0;i<y.length;i++)x[i]+=y[i]/d.numberOfChannels}
+ return refCache[t]=AF.feats(x)}
+async function acoustic(blob,t){if(!AUD[t]||!blob)return null;const [A,B]=await Promise.all([toPCM(blob).then(AF.feats),refFeats(t)]);if(!A||!B||A.length<5)return null;
+ const cost=AF.dtw(A,B);return Math.max(0,Math.min(1,(2.55-cost)/0.7))}
 
 /* ---------- главная тренировки ---------- */
 let pickT='hilsner',pickM='mix',sess=null;
@@ -728,13 +760,17 @@ function bindQ(it,w){
   let tries=0;const mic=$('#mic');if(mic)mic.onclick=()=>{if(sess.done)return;const hd=$('#heard');
    if(mic.classList.contains('on')){if(recStop){recStop();mic.innerHTML=MIC+' Проверяю…'}return}
    mic.classList.add('on');mic.innerHTML=MIC+' Включаю микрофон…';hd.textContent='Если браузер спросит про микрофон — разреши доступ.';
-   if(REC!=='whisper')recStart();listenOnce(t=>{hd.textContent='«'+t+'»'},m=>{if(m){mic.innerHTML=MIC+' Распознаю…';hd.textContent=m==='busy'?'Распознаю речь…':m;return}mic.innerHTML=MIC+' Говори… (нажми, чтобы закончить)';hd.textContent='Слушаю — скажи фразу'}).then(alts=>{recEnd();mic.classList.remove('on');mic.innerHTML=MIC+' Ещё раз';
-    if(!alts.some(a=>a&&a.trim())){hd.textContent='Ничего не услышал'+(WHY[recWhy]?': '+WHY[recWhy]:'')+'. Проверь доступ к микрофону (значок слева от адреса в строке браузера) и попробуй ещё раз.';return}
-    const sc=pronScore(alts,w.da,recEng==='dict'),pct=Math.round(sc*100),heard=alts[0]||'';tries++;
-    const how=recEng==='dict'?' (английское распознавание, сравнение по звучанию)':recEng==='whisper'?' (Whisper, датский)':' (датское распознавание)';
-    if(sc>=0.75){answer(true,{xp:15,pron:true,msg:(sc>=0.9?'Fremragende! ':'Godt! ')+'Совпадение '+pct+'%'+(heard?' · услышано «'+heard+'»':'')+how});return}
-    hd.textContent=(heard?'Услышано: «'+heard+'» — ':'Ничего не расслышал — ')+pct+'%'+how+'. '+(tries<3?'Послушай образец и попробуй ещё раз.':'');
-    if(tries>=3){const b=document.createElement('button');b.className='btn';b.textContent='Дальше';b.onclick=()=>answer(false,{right:'Совпадение '+pct+'%. Слово вернётся в повторение'});hd.appendChild(document.createElement('br'));hd.appendChild(b)}
+   if(REC!=='whisper')recStart();listenOnce(t=>{hd.textContent='«'+t+'»'},m=>{if(m){mic.innerHTML=MIC+' Распознаю…';hd.textContent=m==='busy'?'Распознаю речь…':m;return}mic.innerHTML=MIC+' Говори… (нажми, чтобы закончить)';hd.textContent='Слушаю — скажи фразу'}).then(async alts=>{const blob=(await recEnd())||(recEng==='whisper'?lastBlob:null);mic.innerHTML=MIC+' Сравниваю…';
+    let ac=null;if(LOCAL&&AUD[w.da]&&blob){try{ac=await acoustic(blob,w.da)}catch(e){}}
+    mic.classList.remove('on');mic.innerHTML=MIC+' Ещё раз';
+    const hasText=alts.some(a=>a&&a.trim());
+    if(!hasText&&ac==null){hd.textContent='Ничего не услышал'+(WHY[recWhy]?': '+WHY[recWhy]:'')+'. Проверь доступ к микрофону (значок слева от адреса в строке браузера) и попробуй ещё раз.';return}
+    const sc=hasText?pronScore(alts,w.da,true):0,pct=Math.round(sc*100),heard=alts[0]||'';tries++;
+    const how=recEng==='dict'?' (английское распознавание)':recEng==='whisper'?' (Whisper)':' (датское распознавание)';
+    const acs=ac==null?'':' · сходство с образцом '+Math.round(ac*100)+'%';
+    if(sc>=0.75||(ac!=null&&ac>=0.5)){const best=Math.max(sc,ac||0);answer(true,{xp:15,pron:true,msg:(best>=0.85?'Fremragende! ':'Godt! ')+(hasText?'Распознано '+pct+'%'+how:'')+acs+(heard?' · услышано «'+heard+'»':'')});return}
+    hd.textContent=(heard?'Услышано: «'+heard+'» — '+pct+'%'+how:'Текст не распознан')+acs+'. '+(tries<3?'Послушай образец, сравни со своей записью и попробуй ещё раз.':'');
+    if(tries>=3){const b=document.createElement('button');b.className='btn';b.textContent='Дальше';b.onclick=()=>answer(false,{right:'Слово вернётся в повторение'});hd.appendChild(document.createElement('br'));hd.appendChild(b)}
    }).catch(e=>{recEnd();mic.classList.remove('on');mic.innerHTML=MIC+' Сказать';
     const why=WHY[(e&&(e.code||e.error))]||'';
     if(e&&e.web&&REC==='dict'){hd.textContent='Датское распознавание Chrome здесь недоступно'+(why?' ('+why+')':'')+'. Нажми «Сказать» ещё раз — проверю через распознавание Claude.';return}
