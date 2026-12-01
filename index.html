@@ -111,6 +111,10 @@ td.da{font-weight:700;font-size:17px}
 .ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
 .badge{border:1.5px dashed var(--line);border-radius:14px;padding:12px 14px;color:var(--mut)}
 .badge.on{border:1.5px solid var(--yel);background:light-dark(#fff8df,#2a2410);color:var(--ink)}.badge b{display:block;color:inherit}
+.tr{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:18px;color:var(--mut);font-family:'Segoe UI','Noto Sans','DejaVu Sans',system-ui,sans-serif;font-weight:400}
+.tr .ipa{color:var(--ink)}.tr.sm{font-size:14px;margin-top:2px}
+.lead{font-size:18px;max-width:70ch}.rbody{overflow-x:auto}.rbody p{max-width:75ch}.rbody td,.rbody th{vertical-align:top}.rbody table{margin:10px 0;min-width:480px}
+.exr{padding:6px 0;border-top:1px solid var(--line)}.exr:first-child{border-top:0}.rq{margin-bottom:10px}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:20;padding:16px}
 .modal .card{max-width:440px;width:100%;display:flex;flex-direction:column;gap:14px}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:11px 18px;border-radius:12px;font-weight:600;z-index:30;opacity:0;transition:opacity .25s;pointer-events:none;max-width:calc(100% - 32px)}
@@ -137,6 +141,7 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 <nav class="tabs" aria-label="Разделы">
   <a href="#train" data-v="train">Тренировка</a>
   <a href="#dict" data-v="dict">Словарь</a>
+  <a href="#rules" data-v="rules">Правила</a>
   <a href="#progress" data-v="progress">Прогресс</a>
   <span id="sync">Сохранение…</span>
 </nav>
@@ -182,6 +187,174 @@ const BASE=[
 ['smuk','красивый'],['sjov','весёлый, смешной'],['dejlig','чудесный'],['Det er koldt','Холодно'],['Skål!','Будем здоровы!','','тост'],
 ['rødgrød med fløde','ягодный кисель со сливками','','знаменитая скороговорка для иностранцев']]}
 ];
+/* транскрипции: [IPA, русскими буквами] */
+const TR={"hej": ["hɑj", "хай"], "farvel": ["fɑˈvɛl", "фавэ́ль"], "tak": ["tʰɑɡ", "таг"], "ja": ["jæ", "йэ"], "nej": ["nɑjˀ", "най"], "undskyld": ["ˈɔnˌsɡylˀ", "о́нскюль"], "godmorgen": ["ɡoˈmɒːɔn", "гомо́он"], "godnat": ["ɡoˈnæd", "гонэ́д"], "vær så god": ["ˈvæɐ̯sɡoˀ", "вэ́ско"], "Hvordan har du det?": ["voˈdan hɑ du ˈde", "водан ха ду дэ?"], "Godt, tak": ["ˈɡʌt ˈtʰɑɡ", "гот, таг"], "Hvad hedder du?": ["ˈvæ ˈheðɐ du", "вэ хэ́ðа ду?"], "Jeg hedder Anna": ["jɑj ˈheðɐ ˈanæ", "йай хэ́ðа а́нэ"], "Hyggeligt at møde dig": ["ˈhyɡəlit ʌ ˈmøːðə dɑj", "хю́гэлит а мё́ðэ дай"], "Det var så lidt": ["de vɑ sʌ ˈled", "дэ ва со лед"], "en": ["eːˀn", "эн"], "to": ["toˀ", "то"], "tre": ["tʁɛːˀ", "трэ"], "fire": ["ˈfiːɐ", "фи́а"], "fem": ["fɛmˀ", "фэм"], "seks": ["sɛɡs", "сэкс"], "syv": ["syˀʊ̯", "сю(у)"], "otte": ["ˈɔːdə", "о́дэ"], "ni": ["niˀ", "ни"], "ti": ["tiˀ", "ти"], "tyve": ["ˈtyːʊ", "тю́у"], "halvtreds": ["halˈtʁæs", "хальтрэ́с"], "hundrede": ["ˈhunʁɔðə", "ху́нроðэ"], "mor": ["moɐ̯ˀ", "моа"], "far": ["fɑːˀ", "фа"], "bror": ["bʁoɐ̯ˀ", "броа"], "søster": ["ˈsøsdɐ", "сё́ста"], "barn": ["bɑːˀn", "бан"], "ven": ["vɛnˀ", "вэн"], "mand": ["manˀ", "ман"], "kvinde": ["ˈkʰvenə", "квэ́нэ"], "familie": ["faˈmiljə", "фами́лье"], "kæreste": ["ˈkʰɛːɐstə", "кэ́астэ"], "brød": ["bʁœðˀ", "брёð"], "vand": ["vanˀ", "ван"], "kaffe": ["ˈkʰafə", "ка́фэ"], "mælk": ["mɛlˀk", "мэльк"], "ost": ["ʌsd", "ост"], "æble": ["ˈɛːblə", "э́блэ"], "fisk": ["fesɡ", "фэск"], "kartoffel": ["kʰɑˈtʌfl̩", "като́фль"], "øl": ["ølˀ", "ёль"], "smørrebrød": ["ˈsmɶɐ̯ɐˌbʁœðˀ", "смё́абрёð"], "morgenmad": ["ˈmɒːɔnˌmæð", "мо́онмэð"], "Jeg er sulten": ["jɑj ɐ ˈsultn̩", "йай а су́льтн"], "Kan jeg få regningen?": ["kʰan jɑj fɔ ˈʁɑjneŋən", "кан йай фо ра́йнэнгэн?"], "hus": ["huːˀs", "хус"], "by": ["byˀ", "бю"], "gade": ["ˈɡæːðə", "гэ́ðэ"], "butik": ["buˈtsʰiɡ", "бути́к"], "bibliotek": ["biblioˈtʰeːˀɡ", "библиоте́к"], "station": ["sdaˈɕoˀn", "стащо́н"], "cykel": ["ˈsyɡl̩", "сю́гль"], "bus": ["bus", "бус"], "tog": ["tʰʌwˀ", "тоу"], "til venstre": ["te ˈvɛnsdʁɐ", "тэ вэ́нстра"], "til højre": ["te ˈhʌjʁɐ", "тэ хо́йра"], "ligeud": ["liːəˈuðˀ", "лиэ́уð"], "Hvor er toilettet?": ["vɔ ɐ toaˈlɛdəð", "во а тоалэ́дэð?"], "i dag": ["i ˈdæˀ", "и дэ"], "i morgen": ["i ˈmɒːɔn", "и мо́он"], "i går": ["i ˈɡɒːˀ", "и го"], "uge": ["ˈuːə", "у́э"], "mandag": ["ˈmanda", "ма́нда"], "tirsdag": ["ˈtiɐ̯sda", "ти́асда"], "onsdag": ["ˈonsda", "о́нсда"], "torsdag": ["ˈtɒːsda", "то́осда"], "fredag": ["ˈfʁɛːda", "фрэ́да"], "lørdag": ["ˈlœɐ̯da", "лё́ада"], "søndag": ["ˈsœnda", "сё́нда"], "at være": ["ʌ ˈvɛːɐ", "а вэ́а"], "at have": ["ʌ ˈhæːvə", "а хэ́вэ"], "at spise": ["ʌ ˈsbiːsə", "а спи́сэ"], "at drikke": ["ʌ ˈdʁɛɡə", "а дрэ́гэ"], "at tale": ["ʌ ˈtʰæːlə", "а тэ́лэ"], "at forstå": ["ʌ fʌˈsdɔˀ", "а фосто́"], "at komme": ["ʌ ˈkʰʌmə", "а ко́мэ"], "at gå": ["ʌ ˈɡɔˀ", "а го"], "at se": ["ʌ ˈseˀ", "а сэ"], "at elske": ["ʌ ˈɛlsɡə", "а э́льскэ"], "Jeg forstår ikke": ["jɑj fʌˈsdɒːˀ ˈeɡə", "йай фосто́ э́гэ"], "Taler du engelsk?": ["ˈtʰæːlɐ du ˈɛŋˀəlsɡ", "тэ́ла ду э́нгэльск?"], "hygge": ["ˈhyɡə", "хю́гэ"], "hyggelig": ["ˈhyɡəli", "хю́гэли"], "glad": ["ɡlæð", "глэð"], "træt": ["tʁæt", "трэт"], "smuk": ["smɔɡ", "смок"], "sjov": ["ɕʌwˀ", "щоу"], "dejlig": ["ˈdɑjli", "да́йли"], "Det er koldt": ["de ɐ ˈkʰʌlˀt", "дэ а ко́льт"], "Skål!": ["sɡɔːˀl", "скол!"], "rødgrød med fløde": ["ˈʁœðˌɡʁœðˀ mɛ ˈfløːðə", "рё́ðгрёð мэ флё́ðэ"]};
+const RULES=[
+{id:'kon',n:'Род: en и et',da:'Køn',sum:'У каждого существительного есть род: общий (en) или средний (et). Учи слова сразу с артиклем.',
+body:`<p>Артикль <b>en</b> или <b>et</b> стоит перед существительным и значит «один, какой-то» — как английские <i>a/an</i>.</p>
+<table><thead><tr><th>Род</th><th>Артикль</th><th>Примеры</th></tr></thead><tbody>
+<tr><td>Общий (fælleskøn), около 75% слов</td><td><b>en</b></td><td>en mand, en kvinde, en bil</td></tr>
+<tr><td>Средний (intetkøn), около 25%</td><td><b>et</b></td><td>et hus, et barn, et æble</td></tr></tbody></table>
+<p>Надёжного правила, как угадать род, нет. Есть подсказки: люди и животные чаще <b>en</b>, слова на <b>-ment</b> и <b>-um</b> обычно <b>et</b> (et dokument, et museum). Поэтому учи «et hus», а не просто «hus».</p>`,
+ex:[['en mand','мужчина'],['en kvinde','женщина'],['et hus','дом'],['et barn','ребёнок']],
+q:[{p:'Какой артикль у слова «hus» (дом)?',o:['en','et'],a:1,e:'Hus — среднего рода: et hus.'},
+{p:'Какой артикль у слова «mand» (мужчина)?',o:['en','et'],a:0,e:'Mand — общего рода: en mand.'},
+{p:'Каких слов в датском больше?',o:['общего рода (en)','среднего рода (et)','поровну'],a:0,e:'Примерно три четверти существительных — общего рода.'}]},
+
+{id:'best',n:'Определённая форма',da:'Bestemt form',sum:'«Этот дом» по-датски — одно слово: артикль приклеивается к концу: et hus → huset.',
+body:`<p>Определённый артикль ставится <b>в конец слова</b>, а не перед ним.</p>
+<table><thead><tr><th>Неопределённая</th><th>Определённая</th><th>Правило</th></tr></thead><tbody>
+<tr><td>en mand</td><td>mand<b>en</b></td><td>en-слова получают <b>-en</b></td></tr>
+<tr><td>et hus</td><td>hus<b>et</b></td><td>et-слова получают <b>-et</b></td></tr>
+<tr><td>en kvinde</td><td>kvinde<b>n</b></td><td>если слово кончается на -e, добавляется только <b>-n</b></td></tr>
+<tr><td>et æble</td><td>æble<b>t</b></td><td>…или только <b>-t</b></td></tr></tbody></table>
+<p>Если перед существительным стоит прилагательное, артикль снова выходит вперёд: <i>huset</i>, но <i>det store hus</i> («этот большой дом»).</p>`,
+ex:[['manden','этот мужчина'],['huset','этот дом'],['kvinden','эта женщина'],['æblet','это яблоко']],
+q:[{p:'Определённая форма от «et hus»:',o:['husen','huset','ethus'],a:1,e:'Hus — et-слово, поэтому huset.'},
+{p:'Определённая форма от «en kvinde»:',o:['kvindeen','kvinden','kvindet'],a:1,e:'Слово уже кончается на -e, добавляется только -n.'},
+{p:'Определённая форма от «en bil» (машина):',o:['bilen','bilet','den bil'],a:0,e:'En-слово получает -en: bilen.'},
+{p:'Определённая форма от «et æble»:',o:['æblen','æblet','æbleet'],a:1,e:'Et-слово на -e получает только -t: æblet.'}]},
+
+{id:'flertal',n:'Множественное число',da:'Flertal',sum:'Три основных окончания: -er, -e или ничего. «Эти дома» — с окончанием -ne.',
+body:`<table><thead><tr><th>Группа</th><th>Ед. число</th><th>Мн. число</th><th>Мн. определённое</th></tr></thead><tbody>
+<tr><td><b>-er</b> (самая большая)</td><td>en kvinde, en bil</td><td>kvinde<b>r</b>, bil<b>er</b></td><td>kvinder<b>ne</b>, biler<b>ne</b></td></tr>
+<tr><td><b>-e</b></td><td>en dag, et hus</td><td>dag<b>e</b>, hus<b>e</b></td><td>dage<b>ne</b>, huse<b>ne</b></td></tr>
+<tr><td>без окончания</td><td>et år</td><td>år</td><td>år<b>ene</b></td></tr>
+<tr><td>неправильные</td><td>en mand, et barn</td><td>mænd, børn</td><td>mændene, børnene</td></tr></tbody></table>
+<p>Какое окончание у слова, нужно запоминать, но <b>-er</b> — самый частый вариант. Определённое множественное число почти всегда кончается на <b>-ne</b> (или <b>-ene</b>).</p>`,
+ex:[['to biler','две машины'],['husene','эти дома'],['børn','дети'],['mænd','мужчины']],
+q:[{p:'Множественное число от «et barn»:',o:['barner','børn','barne'],a:1,e:'Barn — неправильное слово: børn.'},
+{p:'Как сказать «эти дома» (et hus → huse)?',o:['husene','husen','husets'],a:0,e:'Определённое множественное: huse + ne = husene.'},
+{p:'Какое окончание множественного числа самое частое?',o:['-er','-e','без окончания'],a:0,e:'Больше всего слов образуют множественное число на -er.'}]},
+
+{id:'adj',n:'Прилагательные',da:'Adjektiver',sum:'Прилагательное меняется: +t для et-слов, +e для множественного числа и после den/det.',
+body:`<table><thead><tr><th>Случай</th><th>Форма</th><th>Пример</th></tr></thead><tbody>
+<tr><td>en-слово</td><td>stor</td><td>en <b>stor</b> mand</td></tr>
+<tr><td>et-слово</td><td>stor<b>t</b></td><td>et <b>stort</b> hus</td></tr>
+<tr><td>множественное число</td><td>stor<b>e</b></td><td><b>store</b> huse</td></tr>
+<tr><td>определённая форма (den/det/de)</td><td>stor<b>e</b></td><td>den <b>store</b> mand, det <b>store</b> hus</td></tr></tbody></table>
+<p>То же самое после глагола: <i>Manden er stor</i>, <i>Huset er stort</i>, <i>Husene er store</i>.</p>`,
+ex:[['en stor mand','большой мужчина'],['et stort hus','большой дом'],['store huse','большие дома'],['det store hus','этот большой дом']],
+q:[{p:'et ___ hus (большой дом)',o:['stor','stort','store'],a:1,e:'Et-слово: прилагательное получает -t.'},
+{p:'de ___ huse (эти большие дома)',o:['stor','stort','store'],a:2,e:'Множественное число и определённая форма: -e.'},
+{p:'Manden er ___ (мужчина большой)',o:['stor','stort','store'],a:0,e:'Mand — en-слово в единственном числе: stor.'}]},
+
+{id:'nutid',n:'Глагол: настоящее время',da:'Nutid',sum:'К инфинитиву добавляется -r — и форма одна для всех лиц: jeg spiser, du spiser, de spiser.',
+body:`<p>Самое простое правило датского: глагол <b>не меняется по лицам</b>. Берём инфинитив без <i>at</i> и добавляем <b>-r</b>.</p>
+<table><thead><tr><th>Инфинитив</th><th>Настоящее время</th><th>Пример</th></tr></thead><tbody>
+<tr><td>at spise</td><td>spise<b>r</b></td><td>jeg/du/vi spiser</td></tr>
+<tr><td>at tale</td><td>tale<b>r</b></td><td>hun taler dansk</td></tr>
+<tr><td>at gå</td><td>gå<b>r</b></td><td>vi går hjem</td></tr>
+<tr><td>at være</td><td><b>er</b></td><td>jeg er træt</td></tr>
+<tr><td>at have</td><td><b>har</b></td><td>du har en bil</td></tr></tbody></table>
+<p>Исключений почти нет: кроме <i>er</i> и <i>har</i>, особые формы у модальных глаголов: kan, vil, skal, må, ved (знаю).</p>`,
+ex:[['Jeg spiser','я ем'],['Vi taler dansk','мы говорим по-датски'],['Hun er glad','она радостная'],['De har et hus','у них есть дом']],
+q:[{p:'«Он говорит» (at tale):',o:['han tale','han taler','han talet'],a:1,e:'Инфинитив + r: taler.'},
+{p:'«Мы есть / мы являемся» (at være):',o:['vi værer','vi er','vi var'],a:1,e:'At være → er для всех лиц.'},
+{p:'Меняется ли датский глагол по лицам (я, ты, они)?',o:['да','нет'],a:1,e:'Нет: jeg spiser, du spiser, de spiser.'}]},
+
+{id:'datid',n:'Глагол: прошедшее время',da:'Datid',sum:'Две большие группы: -ede (lavede) и -te (spiste). Частые глаголы — неправильные.',
+body:`<table><thead><tr><th>Группа</th><th>Инфинитив</th><th>Прошедшее</th></tr></thead><tbody>
+<tr><td><b>-ede</b></td><td>at lave (делать), at spille (играть)</td><td>lav<b>ede</b>, spill<b>ede</b></td></tr>
+<tr><td><b>-te</b></td><td>at spise, at købe (покупать)</td><td>spis<b>te</b>, køb<b>te</b></td></tr>
+<tr><td>неправильные</td><td>at være, at have, at gå, at se, at komme, at drikke</td><td><b>var, havde, gik, så, kom, drak</b></td></tr></tbody></table>
+<p>Как и в настоящем времени, форма одна для всех лиц: <i>jeg var, du var, de var</i>. Неправильные глаголы — самые частые, их стоит выучить первыми.</p>`,
+ex:[['Jeg var træt','я был уставшим'],['Vi spiste fisk','мы ели рыбу'],['Hun gik hjem','она пошла домой'],['De havde en hund','у них была собака']],
+q:[{p:'Прошедшее время от «at være»:',o:['værede','var','værte'],a:1,e:'At være — неправильный глагол: var.'},
+{p:'Прошедшее время от «at spise»:',o:['spisede','spiste','spis'],a:1,e:'Spise относится к группе -te: spiste.'},
+{p:'Прошедшее время от «at gå»:',o:['gåede','gik','gået'],a:1,e:'At gå — неправильный: gik.'}]},
+
+{id:'v2',n:'Порядок слов: глагол на втором месте',da:'Ordstilling (V2)',sum:'В утверждении глагол всегда второй. Если предложение начинается не с подлежащего, подлежащее уходит за глагол.',
+body:`<table><thead><tr><th>1-е место</th><th>2-е место (глагол)</th><th>Остальное</th></tr></thead><tbody>
+<tr><td>Jeg</td><td><b>spiser</b></td><td>fisk i dag.</td></tr>
+<tr><td>I dag</td><td><b>spiser</b></td><td>jeg fisk.</td></tr>
+<tr><td>Fisk</td><td><b>spiser</b></td><td>jeg i dag.</td></tr></tbody></table>
+<p><b>Вопросы:</b> без вопросительного слова глагол идёт первым: <i>Spiser du fisk?</i> С вопросительным словом — сначала оно, потом глагол: <i>Hvad spiser du?</i></p>
+<p>Ошибка «I dag jeg spiser» — самая частая у начинающих: так нельзя.</p>`,
+ex:[['I dag spiser jeg fisk','сегодня я ем рыбу'],['Spiser du fisk?','ты ешь рыбу?'],['Hvad spiser du?','что ты ешь?'],['I morgen går vi','завтра мы идём']],
+q:[{p:'Как правильно: «Сегодня я иду»?',o:['I dag jeg går','I dag går jeg','Går i dag jeg'],a:1,e:'Глагол на втором месте: I dag går jeg.'},
+{p:'Как правильно спросить «Ты говоришь по-датски?»',o:['Du taler dansk?','Taler du dansk?','Dansk du taler?'],a:1,e:'В вопросе без вопросительного слова глагол идёт первым.'},
+{p:'«Что ты пьёшь?»',o:['Hvad du drikker?','Hvad drikker du?','Drikker hvad du?'],a:1,e:'Вопросительное слово, затем глагол: Hvad drikker du?'}]},
+
+{id:'ikke',n:'Отрицание ikke',da:'Nægtelse',sum:'В главном предложении ikke стоит после глагола, в придаточном — перед ним.',
+body:`<table><thead><tr><th>Тип</th><th>Порядок</th><th>Пример</th></tr></thead><tbody>
+<tr><td>главное предложение</td><td>глагол + <b>ikke</b></td><td>Jeg spiser <b>ikke</b> kød.</td></tr>
+<tr><td>с инверсией</td><td>глагол + подлежащее + <b>ikke</b></td><td>I dag spiser jeg <b>ikke</b> kød.</td></tr>
+<tr><td>придаточное (fordi, at, hvis…)</td><td><b>ikke</b> + глагол</td><td>…fordi jeg <b>ikke</b> spiser kød.</td></tr></tbody></table>
+<p><i>Kød</i> — мясо, <i>fordi</i> — потому что. Ikke произносится [ˈeɡə] — «э́гэ».</p>`,
+ex:[['Jeg forstår ikke','я не понимаю'],['Jeg spiser ikke kød','я не ем мясо'],['Han er ikke hjemme','его нет дома']],
+q:[{p:'«Я не понимаю»:',o:['Jeg ikke forstår','Jeg forstår ikke','Ikke jeg forstår'],a:1,e:'В главном предложении ikke после глагола.'},
+{p:'«…потому что я не голоден»:',o:['…fordi jeg er ikke sulten','…fordi jeg ikke er sulten'],a:1,e:'В придаточном предложении ikke стоит перед глаголом.'},
+{p:'«Сегодня я не работаю» (at arbejde):',o:['I dag arbejder jeg ikke','I dag jeg arbejder ikke','I dag ikke arbejder jeg'],a:0,e:'Глагол второй, потом подлежащее, потом ikke.'}]},
+
+{id:'pron',n:'Местоимения',da:'Pronominer',sum:'Как в русском «я — меня»: у местоимений есть форма подлежащего и форма объекта.',
+body:`<table><thead><tr><th>Подлежащее</th><th>Объект</th><th>Перевод</th></tr></thead><tbody>
+<tr><td>jeg</td><td>mig</td><td>я — меня/мне</td></tr>
+<tr><td>du</td><td>dig</td><td>ты — тебя/тебе</td></tr>
+<tr><td>han</td><td>ham</td><td>он — его/ему</td></tr>
+<tr><td>hun</td><td>hende</td><td>она — её/ей</td></tr>
+<tr><td>den / det</td><td>den / det</td><td>он/она/оно о предметах (en / et)</td></tr>
+<tr><td>vi</td><td>os</td><td>мы — нас</td></tr>
+<tr><td>I</td><td>jer</td><td>вы — вас</td></tr>
+<tr><td>de</td><td>dem</td><td>они — их</td></tr></tbody></table>
+<p>На «ты» в Дании обращаются почти ко всем, включая начальника и незнакомых. Вежливое <i>De</i> встречается очень редко. Mig, dig, sig произносятся как «май, дай, сай».</p>`,
+ex:[['Jeg elsker dig','я люблю тебя'],['Hun ser ham','она видит его'],['Vi hjælper dem','мы помогаем им']],
+q:[{p:'«Она видит меня»: Hun ser ___',o:['jeg','mig','min'],a:1,e:'Объект: mig.'},
+{p:'«Я люблю её»: Jeg elsker ___',o:['hun','hende','hendes'],a:1,e:'Hun → hende в роли объекта.'},
+{p:'Как обычно обращаются к незнакомому взрослому в Дании?',o:['du','De'],a:0,e:'Почти всегда на «ты» — du.'}]},
+
+{id:'tal',n:'Числа',da:'Tal',sum:'До 40 всё обычно, а 50–90 считают двадцатками: halvtreds = «половина третьей двадцатки» = 50.',
+body:`<table><thead><tr><th>Число</th><th>По-датски</th><th>Число</th><th>По-датски</th></tr></thead><tbody>
+<tr><td>11</td><td>elleve</td><td>30</td><td>tredive</td></tr>
+<tr><td>12</td><td>tolv</td><td>40</td><td>fyrre</td></tr>
+<tr><td>13</td><td>tretten</td><td>50</td><td><b>halvtreds</b> (2½ × 20)</td></tr>
+<tr><td>20</td><td>tyve</td><td>60</td><td><b>tres</b> (3 × 20)</td></tr>
+<tr><td>21</td><td>en<b>og</b>tyve</td><td>70</td><td><b>halvfjerds</b> (3½ × 20)</td></tr>
+<tr><td>25</td><td>femogtyve</td><td>80</td><td><b>firs</b> (4 × 20)</td></tr>
+<tr><td>100</td><td>hundrede</td><td>90</td><td><b>halvfems</b> (4½ × 20)</td></tr></tbody></table>
+<p>Составные числа говорят «задом наперёд», как в немецком: 21 = <i>enogtyve</i> («один-и-двадцать»), 47 = <i>syvogfyrre</i>.</p>`,
+ex:[['enogtyve','21'],['halvtreds','50'],['femoghalvfems','95'],['tres','60']],
+q:[{p:'Как будет 21?',o:['tyveen','enogtyve','tyveogen'],a:1,e:'Единицы идут первыми: en-og-tyve.'},
+{p:'Что значит «tres»?',o:['30','60','3'],a:1,e:'Tres — три двадцатки, 60.'},
+{p:'Как будет 50?',o:['femti','halvtreds','femmetyve'],a:1,e:'Halvtreds — «половина третьей» двадцатки: 2½ × 20.'}]},
+
+{id:'udtale',n:'Произношение: главные правила',da:'Udtale',sum:'Датский пишется не так, как говорится: мягкое d, немые буквы, толчок (stød).',
+body:`<table><thead><tr><th>Правило</th><th>Как звучит</th><th>Примеры</th></tr></thead><tbody>
+<tr><td><b>Мягкое d</b> после гласной</td><td>[ð] — как английское <i>th</i> в <i>this</i>, кончик языка у нижних зубов. В русской записи обозначаем «ð»</td><td>brød [bʁœðˀ], gade [ˈɡæːðə], glad</td></tr>
+<tr><td>Немое <b>d</b> после l, n, r</td><td>не произносится</td><td>mand [manˀ], koldt [kʰʌlˀt], bord</td></tr>
+<tr><td>Немое <b>h</b> в hv-, hj-</td><td>не произносится</td><td>hvad [væ], hvor [vɔ], hjem [jɛmˀ]</td></tr>
+<tr><td>Немое <b>g</b> после гласной</td><td>часто не произносится</td><td>dag [dæˀ], mandag [ˈmanda], pige</td></tr>
+<tr><td><b>r</b> после гласной</td><td>превращается в звук вроде «а»</td><td>mor [moɐ̯ˀ], far, kæreste</td></tr>
+<tr><td><b>Толчок</b> (stød)</td><td>короткое «перехватывание» горла на слоге, обозначается ˀ</td><td>hund [hunˀ] (собака) ≠ hun [hun] (она)</td></tr></tbody></table>
+<p><b>Буквы:</b> æ — как «э» в «эта», ø — как «ё» без «й» (немецкое ö), å — как «о» в «вол». Ударение чаще всего на первом слоге.</p>`,
+ex:[['brød','хлеб — мягкое d'],['mand','мужчина — немое d'],['hvad','что — немое h'],['mandag','понедельник — немое g']],
+q:[{p:'Как читается «hvad»?',o:['хвад','вэ','хвэд'],a:1,e:'H в hv- немое, d после гласной мягкое и почти пропадает: [væ].'},
+{p:'Произносится ли d в слове «mand»?',o:['да','нет'],a:1,e:'D после n не произносится: [manˀ].'},
+{p:'Что значит знак ˀ в транскрипции?',o:['долгий звук','ударение','толчок (stød)'],a:2,e:'ˀ — толчок: короткий перехват голоса.'}]},
+
+{id:'ipa',n:'Шпаргалка по транскрипции',da:'Lydskrift',sum:'Как читать значки IPA, которые показываются под словами.',
+body:`<table><thead><tr><th>Знак</th><th>Звук</th><th>Пример</th></tr></thead><tbody>
+<tr><td>ˈ</td><td>ударение на следующем слоге</td><td>faˈvɛl — фавэ́ль</td></tr>
+<tr><td>ː</td><td>долгий звук</td><td>huːˀs — хуус</td></tr>
+<tr><td>ˀ</td><td>толчок (stød)</td><td>nɑjˀ — най с перехватом</td></tr>
+<tr><td>ð</td><td>мягкое d, как <i>th</i> в <i>this</i></td><td>bʁœðˀ — брёð</td></tr>
+<tr><td>ʁ</td><td>гортанное r, как французское</td><td>tʁɛːˀ — трэ</td></tr>
+<tr><td>ɐ</td><td>«а»-образный звук на месте -er / -r</td><td>ˈsøsdɐ — сёста</td></tr>
+<tr><td>ə</td><td>безударный короткий «э»</td><td>ˈkʰafə — кафэ</td></tr>
+<tr><td>æ / ɛ</td><td>открытое «э»</td><td>jæ — йэ</td></tr>
+<tr><td>ø / œ</td><td>«ё» без «й», закрытое / открытое</td><td>ølˀ — ёль</td></tr>
+<tr><td>y</td><td>«ю» без «й», губы трубочкой</td><td>byˀ — бю</td></tr>
+<tr><td>ɔ / ʌ / ɒ</td><td>разные оттенки «о»</td><td>ɡɔˀ — го</td></tr>
+<tr><td>ɑ</td><td>глубокое «а»</td><td>tʰɑɡ — таг</td></tr>
+<tr><td>ɕ</td><td>мягкое «щ»</td><td>ɕʌwˀ — щоу</td></tr>
+<tr><td>b d ɡ</td><td>в датском это глухие, но без придыхания</td><td>sdaˈɕoˀn — стащон</td></tr>
+<tr><td>tʰ kʰ</td><td>глухие с придыханием</td><td>kʰan — кан</td></tr></tbody></table>
+<p>Запись русскими буквами — приблизительная: она помогает начать, но точнее всего слушать запись и смотреть на IPA.</p>`,
+ex:[],
+q:[{p:'Что значит ː после звука?',o:['ударение','долгота','толчок'],a:1,e:'ː — звук долгий.'},
+{p:'Как звучит ð?',o:['как русское «д»','как английское th в this','не звучит'],a:1,e:'ð — мягкое датское d.'}]}
+];
+
 const LV=[['Turist','Турист'],['Gæst','Гость'],['Nabo','Сосед'],['Studerende','Студент'],['Københavner','Копенгагенец'],['Hyggeekspert','Эксперт по хюгге'],['Viking','Викинг'],['Dansker','Датчанин']];
 const need=n=>50*(n-1)*n;                 // XP для уровня n: 0,100,300,600,1000…
 const lvlOf=xp=>{let n=1;while(xp>=need(n+1))n++;return n};
@@ -205,17 +378,20 @@ const ACH=[
 ['s7','Серия 7','7 дней подряд',s=>s.streak>=7],
 ['p10','God udtale','10 удачных произношений',s=>s.pron>=10],
 ['own5','Свой словарь','5 своих слов',s=>s.custom.length>=5],
-['l5','Københavner','Достигнут 5 уровень',s=>lvlOf(s.xp)>=5]];
+['l5','Københavner','Достигнут 5 уровень',s=>lvlOf(s.xp)>=5],
+['rules','Grammatik','5 правил пройдено',s=>Object.keys(s.rules||{}).length>=5]];
 
 /* ---------- состояние ---------- */
-const fresh=()=>({v:1,upd:0,custom:[],prog:{},xp:0,days:{},streak:0,last:'',ach:[],pron:0,sessions:0,perfect:false,set:{goal:50,rate:0.9,auto:true}});
+const fresh=()=>({v:1,upd:0,custom:[],prog:{},xp:0,days:{},streak:0,last:'',ach:[],pron:0,sessions:0,perfect:false,rules:{},set:{goal:50,rate:0.9,auto:true}});
 let S=fresh();
 try{const l=JSON.parse(localStorage.getItem('trin-site')||'null');if(l&&l.v)S=Object.assign(fresh(),l)}catch(e){}
 const today=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return today(d)};
 
-function allWords(){const o=[];for(const t of BASE)for(const w of t.w)o.push({id:t.k+':'+w[0],da:w[0],ru:w[1],g:w[2]||'',n:w[3]||'',t:t.k,own:false});
- for(const c of S.custom)o.push({id:c.id,da:c.da,ru:c.ru,g:c.g||'',n:c.n||'',t:'u:'+(c.topic||'Мои слова'),own:true});return o}
+function allWords(){const o=[];for(const t of BASE)for(const w of t.w)o.push({id:t.k+':'+w[0],da:w[0],ru:w[1],g:w[2]||'',n:w[3]||'',t:t.k,own:false,ipa:(TR[w[0]]||[])[0]||'',rus:(TR[w[0]]||[])[1]||''});
+ for(const c of S.custom)o.push({id:c.id,da:c.da,ru:c.ru,g:c.g||'',n:c.n||'',t:'u:'+(c.topic||'Мои слова'),own:true,ipa:c.ipa||'',rus:c.rus||''});return o}
+function trHTML(w,cls=''){const a=S.set.ipa!==false&&w.ipa,b=S.set.rus!==false&&w.rus;if(!a&&!b)return'';return `<div class="tr ${cls}">${a?`<span class="ipa">[${esc(w.ipa)}]</span>`:''}${b?`<span class="rus">${esc(w.rus)}</span>`:''}</div>`}
+function trText(w){const p=[];if(S.set.ipa!==false&&w.ipa)p.push('['+w.ipa+']');if(S.set.rus!==false&&w.rus)p.push('«'+w.rus+'»');return p.join(' ')}
 function topics(){const t=BASE.map(b=>({k:b.k,n:b.n,da:b.da,lvl:b.lvl}));const seen=new Set();
  for(const c of S.custom){const n=c.topic||'Мои слова';if(!seen.has(n)){seen.add(n);t.push({k:'u:'+n,n,da:'Egne ord',lvl:1,own:true})}}return t}
 const level=()=>lvlOf(S.xp);
@@ -510,16 +686,16 @@ function optsHTML(w,field){const o=shuffle([w,...distract(w,field)]);return `<di
 
 function renderQ(){recEnd();if(mineURL){URL.revokeObjectURL(mineURL);mineURL=null}const it=cur(),w=it.w,n=sess.items.length;sess.done=false;
  let h='';
- if(it.type==='card')h=`<div class="qh">Карточка · вспомни перевод</div><div class="qw" lang="da">${art(w)}${esc(w.da)} ${sayBtn(w.da)}</div>
+ if(it.type==='card')h=`<div class="qh">Карточка · вспомни перевод</div><div class="qw" lang="da">${art(w)}${esc(w.da)} ${sayBtn(w.da)}</div>${trHTML(w)}
   <div id="back"><button class="btn pri" id="flip">Показать перевод</button></div>`;
- else if(it.type==='choice')h=`<div class="qh">Выбери перевод</div><div class="qw" lang="da">${art(w)}${esc(w.da)} ${sayBtn(w.da)}</div>${optsHTML(w,'ru')}`;
+ else if(it.type==='choice')h=`<div class="qh">Выбери перевод</div><div class="qw" lang="da">${art(w)}${esc(w.da)} ${sayBtn(w.da)}</div>${trHTML(w)}${optsHTML(w,'ru')}`;
  else if(it.type==='rev')h=`<div class="qh">Как это по-датски?</div><div class="qw">${esc(w.ru)}</div>${optsHTML(w,'da')}`;
  else if(it.type==='listen')h=`<div class="qh">Послушай и выбери перевод</div><div class="row">${sayBtn(w.da,'big')}<button class="btn" data-say="${esc(w.da)}" data-slow="1">Медленнее</button></div>${optsHTML(w,'ru')}`;
  else if(it.type==='type')h=`<div class="qh">Напиши по-датски</div><div class="qw">${esc(w.ru)}</div>
   <form id="tf" class="row"><input type="text" id="ti" lang="da" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ответ по-датски" style="flex:1 1 220px">
   <button class="btn pri">Проверить</button></form><div class="letters">${['æ','ø','å'].map(c=>`<button type="button" data-ch="${c}">${c}</button>`).join('')}</div>
   ${w.g?`<div class="note">Артикль писать не нужно</div>`:''}`;
- else if(it.type==='pron')h=`<div class="qh">Скажи по-датски</div><div class="qw" lang="da">${esc(w.da)} ${sayBtn(w.da)}</div><div class="qs">${esc(w.ru)}</div>
+ else if(it.type==='pron')h=`<div class="qh">Скажи по-датски</div><div class="qw" lang="da">${esc(w.da)} ${sayBtn(w.da)}</div>${trHTML(w)}<div class="qs">${esc(w.ru)}</div>
   ${REC?`<div class="row c"><button class="btn pri mic" id="mic">${MIC} Сказать</button></div><div class="heard" id="heard">Нажми «Сказать» и произнеси фразу</div>
   <div class="row c" id="mine"></div><div class="row c"><button class="btn link" id="skip">Не могу сейчас говорить</button></div>`
   :`<div class="heard">${canRecord()?'Распознавание недоступно. Запиши себя, сравни с образцом и честно оцени.':'Распознавание речи здесь недоступно. Послушай образец, скажи вслух и честно оцени себя.'}</div>
@@ -580,7 +756,7 @@ function answer(ok,o={}){if(sess.done)return;sess.done=true;const w=cur().w;let 
  else{sess.bad++;sess.combo=0;sess.miss.push(w.id)}
  save();updTop();
  if(o.skipFb)return next();
- showFb(ok,ok?(o.msg?PRAISE[Math.floor(Math.random()*PRAISE.length)]:PRAISE[Math.floor(Math.random()*PRAISE.length)]):'Не совсем',ok?(o.msg||''):'Правильно: '+(o.right||w.da),x)}
+ showFb(ok,ok?(o.msg?PRAISE[Math.floor(Math.random()*PRAISE.length)]:PRAISE[Math.floor(Math.random()*PRAISE.length)]):'Не совсем',(ok?(o.msg||''):'Правильно: '+(o.right||w.da))+(['rev','type','listen'].includes(cur().type)&&trText(w)?(ok?(o.msg?'  ':'')+w.da+'  ':'  ')+trText(w):''),x)}
 function showFb(ok,title,sub,x){$('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'} pop"><div><b>${esc(title)}${x?' +'+x+' XP':''}</b>${sub?`<span>${esc(sub)}</span>`:''}</div>
  <button class="btn" id="nx"><em>Дальше</em></button></div>`;$('#nx').onclick=next;$('#nx').focus()}
 function next(){sess.i++;if(sess.i>=sess.items.length)finish();else renderQ()}
@@ -604,6 +780,8 @@ function vDict(){const T0=topics(),own=[...new Set(S.custom.map(c=>c.topic||'М�
   <div><label for="fru">Перевод</label><input type="text" id="fru" required value="${esc(e?.ru||'')}" placeholder="яблоко"></div>
   <div><label for="fg">Род</label><select id="fg">${['','en','et'].map(g=>`<option value="${g}" ${(e?.g||'')===g?'selected':''}>${g||'—'}</option>`).join('')}</select></div>
   <div><label for="ft">Тема</label><input type="text" id="ft" list="tl" value="${esc(e?.topic||own[0]||'Мои слова')}"><datalist id="tl">${own.map(o=>`<option value="${esc(o)}">`).join('')}</datalist></div>
+  <div><label for="fipa">IPA (необязательно)</label><input type="text" id="fipa" value="${esc(e?.ipa||'')}" placeholder="ˈɛːblə" spellcheck="false"></div>
+  <div><label for="frus">Как читать (необязательно)</label><input type="text" id="frus" value="${esc(e?.rus||'')}" placeholder="э́блэ"></div>
   <div style="grid-column:1/-1"><label for="fn">Заметка (необязательно)</label><input type="text" id="fn" value="${esc(e?.n||'')}" placeholder="например, как произносится"></div>
   <div class="row" style="grid-column:1/-1"><button class="btn pri">${e?'Сохранить':'Добавить слово'}</button>${e?'<button type="button" class="btn" id="cancel">Отмена</button>':''}
    <span class="note">Артикль en/et можно написать прямо в слове — он перейдёт в поле «Род».</span></div></form>
@@ -616,7 +794,7 @@ function vDict(){const T0=topics(),own=[...new Set(S.custom.map(c=>c.topic||'М�
  const list=()=>{const q=norm(dq),qq=loose(dq),tn=Object.fromEntries(T0.map(t=>[t.k,t]));
   const W=allWords().filter(w=>(!dt||w.t===dt)&&(ds===''||wstat(w.id)[1]===+ds)&&(!q||norm(w.da).includes(q)||loose(w.da).includes(qq)||norm(w.ru).includes(q))).reverse().sort((a,b)=>b.own-a.own);
   $('#dl').innerHTML=W.length?`<p class="note">${W.length} записей</p><table class="stack"><thead><tr><th></th><th>Датский</th><th>Перевод</th><th>Тема</th><th>Прогресс</th><th></th></tr></thead><tbody>
-  ${W.map(w=>{const st=wstat(w.id),t=tn[w.t];return `<tr><td>${sayBtn(w.da,'sm')}</td><td class="da" lang="da">${art(w)}${esc(w.da)}</td><td>${esc(w.ru)}${w.n?`<div class="note">${esc(w.n)}</div>`:''}</td>
+  ${W.map(w=>{const st=wstat(w.id),t=tn[w.t];return `<tr><td>${sayBtn(w.da,'sm')}</td><td class="da" lang="da">${art(w)}${esc(w.da)}${trHTML(w,'sm')}</td><td>${esc(w.ru)}${w.n?`<div class="note">${esc(w.n)}</div>`:''}</td>
    <td class="sm">${esc(t?t.n:'')}${t&&!open(t)?' · с ур. '+t.lvl:''}</td><td><span class="dots">${[1,2,3,4,5].map(i=>`<i class="${box(w.id)>=i?'on':''}"></i>`).join('')}</span> <span class="sm mut">${st[0]}</span></td>
    <td>${w.own?`<button class="ibtn" data-ed="${esc(w.id)}">Изменить</button><button class="ibtn" data-del="${esc(w.id)}">Удалить</button>`:''}</td></tr>`}).join('')}</tbody></table>`
   :'<div class="card mut">Ничего не найдено. Измени фильтр или добавь слово выше.</div>';
@@ -627,11 +805,11 @@ function vDict(){const T0=topics(),own=[...new Set(S.custom.map(c=>c.topic||'М�
  list();
  $('#q').oninput=e=>{dq=e.target.value;list()};$('#ft2').onchange=e=>{dt=e.target.value;list()};$('#fs').onchange=e=>{ds=e.target.value;list()};
  if($('#cancel'))$('#cancel').onclick=()=>{edit=null;vDict()};
- $('#af').onsubmit=ev=>{ev.preventDefault();let da=$('#fda').value.trim(),g=$('#fg').value;const ru=$('#fru').value.trim(),topic=$('#ft').value.trim()||'Мои слова',n=$('#fn').value.trim();
+ $('#af').onsubmit=ev=>{ev.preventDefault();let da=$('#fda').value.trim(),g=$('#fg').value;const ru=$('#fru').value.trim(),topic=$('#ft').value.trim()||'Мои слова',n=$('#fn').value.trim(),ipa=$('#fipa').value.trim().replace(/^\[|\]$/g,''),rus=$('#frus').value.trim();
   const m=da.match(/^(en|et)\s+(.+)$/i);if(m){g=m[1].toLowerCase();da=m[2]}if(!da||!ru)return;
-  if(edit){Object.assign(S.custom.find(c=>c.id===edit),{da,ru,g,topic,n});edit=null;toast('Сохранено')}
+  if(edit){Object.assign(S.custom.find(c=>c.id===edit),{da,ru,g,topic,n,ipa,rus});edit=null;toast('Сохранено')}
   else{if(allWords().some(w=>norm(w.da)===norm(da)&&norm(w.ru)===norm(ru))){toast('Такое слово уже есть');return}
-   S.custom.push({id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),da,ru,g,topic,n});toast('Добавлено: '+da)}
+   S.custom.push({id:'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),da,ru,g,topic,n,ipa,rus});toast('Добавлено: '+da)}
   checkAch();save();vDict();$('#fda').focus()};
  $('#imp').onclick=()=>{const topic=own[0]||'Мои слова';let k=0;
   for(const line of $('#bulk').value.split('\n')){const p=line.split(/\s+[—–-]\s+|\t|\s*;\s*|\s*:\s+/);if(p.length<2)continue;let da=p[0].trim(),g='';const ru=p.slice(1).join(', ').trim();
@@ -665,6 +843,7 @@ function vProg(){const s=stat(),n=level(),T0=topics(),st=(S.last===today()||S.la
   ${LOCAL&&canRecord()?`<div><label for="sasr">Распознавание речи</label><select id="sasr">${[['whisper:tiny','Whisper tiny — быстрее, ~70 МБ'],['whisper:base','Whisper base — точнее, ~130 МБ'],['whisper:small','Whisper small — ещё точнее, ~250 МБ, медленнее'],...(SR?[['chrome','Браузер, быстро (если не сработает — Whisper)']]:[])].map(o=>`<option value="${o[0]}" ${(S.set.asr!=='whisper'&&SR?'chrome':'whisper:'+(S.set.wm||'base'))===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select>
    <div class="note" id="wst">${esc(wStatus)}</div><button class="btn" id="wpre">Загрузить модель заранее</button></div>
   <div><label><input type="checkbox" id="skm" ${S.set.keepMic===true?'checked':''}> Держать микрофон включённым</label><div class="note">Обычно не нужно: сайт и так помнит разрешение. Если озвучка рвётся — выключи.</div></div>`:''}
+  <div><label>Транскрипция у слов</label><label style="font-weight:400"><input type="checkbox" id="sipa" ${S.set.ipa!==false?'checked':''}> IPA</label><label style="font-weight:400"><input type="checkbox" id="srus" ${S.set.rus!==false?'checked':''}> русскими буквами</label></div>
   <div><button class="btn" id="reset">Сбросить прогресс</button><div class="note">Свои слова останутся</div></div>
   <div><button class="btn" id="exp">Перенести прогресс</button><div class="note">Между онлайн-версией и файлом</div></div></div>
   <details style="margin-top:8px"><summary>Диагностика озвучки</summary><p class="note">Нажми «Проверить голос» и пришли скриншот этого блока, если что-то не так. Голоса браузера: ${esc(daVoices.map(v=>v.name+(v.localService===false?' [онлайн]':'')).join('; ')||'нет датских')}</p><pre id="diag" style="white-space:pre-wrap;font-size:13px;background:var(--soft);padding:10px;border-radius:10px;min-height:40px">${esc(DIAG.join('\n'))}</pre></details>
@@ -676,6 +855,7 @@ function vProg(){const s=stat(),n=level(),T0=topics(),st=(S.last===today()||S.la
  if($('#sasr')){$('#sasr').onchange=e=>{const v=e.target.value;if(v==='chrome'){S.set.asr='chrome';REC='web'}else{S.set.asr='whisper';S.set.wm=v.split(':')[1];REC='whisper'}save();vProg()};
   $('#skm').onchange=e=>{S.set.keepMic=e.target.checked;if(!e.target.checked)dropMic();save()};
   $('#wpre').onclick=()=>{if(S.set.asr==='chrome'){toast('Сейчас выбрано распознавание Chrome');return}ensureModel().catch(()=>{})}}
+ $('#sipa').onchange=e=>{S.set.ipa=e.target.checked;save()};$('#srus').onchange=e=>{S.set.rus=e.target.checked;save()};
  $('#exp').onclick=()=>{const m=document.createElement('div');m.className='modal';
   m.innerHTML=`<div class="card pop" role="dialog" aria-modal="true"><h3>Перенести прогресс</h3>
    <p class="note" style="margin:0">Скопируй код здесь и вставь его в другой версии Trin — туда перенесутся опыт, уровни, прогресс слов и твои слова. Вставленный код заменит текущий прогресс.</p>
@@ -690,10 +870,34 @@ function vProg(){const s=stat(),n=level(),T0=topics(),st=(S.last===today()||S.la
  $('#reset').onclick=async()=>{if(await modal('<h3>Сбросить весь прогресс?</h3><p class="mut">Опыт, уровни, серия и достижения обнулятся. Свои слова останутся в словаре.</p>',[['Сбросить','pri'],['Отмена']])!==0)return;
   const c=S.custom,set=S.set;S=fresh();S.custom=c;S.set=set;save();updTop();vProg();toast('Прогресс сброшен')}}
 
+/* ---------- правила ---------- */
+let ruleOpen=null;
+function vRules(){const done=S.rules||{};
+ if(ruleOpen){const r=RULES.find(x=>x.id===ruleOpen);if(!r){ruleOpen=null;return vRules()}
+  $('#view').innerHTML=`<div class="rule"><button class="btn link" id="rback">← Все правила</button>
+   <h2>${esc(r.n)}</h2><p class="mut" lang="da" style="margin:4px 0 12px">${esc(r.da)}</p><p class="lead">${esc(r.sum)}</p>
+   <div class="card rbody">${r.body}</div>
+   ${r.ex.length?`<div class="sec"><h3>Примеры</h3><div class="card">${r.ex.map(e=>`<div class="row exr">${sayBtn(e[0],'sm')}<b lang="da">${esc(e[0])}</b><span class="mut">— ${esc(e[1])}</span></div>`).join('')}</div></div>`:''}
+   <div class="sec"><h3>Проверь себя</h3>${r.q.map((q,i)=>`<div class="card rq" data-q="${i}"><b>${esc(q.p)}</b><div class="opts" style="margin-top:10px">${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="note rexp"></div></div>`).join('')}
+   <div id="rres"></div></div></div>`;
+  let answered=0,right=0;
+  $$('.rq').forEach(c=>{const q=r.q[+c.dataset.q];c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(c.dataset.done)return;c.dataset.done='1';
+   const ok=+b.dataset.j===q.a;b.classList.add(ok?'ok':'bad');if(!ok)c.querySelector(`[data-j="${q.a}"]`).classList.add('ok');
+   c.querySelectorAll('.opt').forEach(x=>x.disabled=true);c.querySelector('.rexp').textContent=(ok?'Верно. ':'Не совсем. ')+q.e;answered++;if(ok)right++;
+   if(answered===r.q.length){const first=!done[r.id];let x=0;if(first){x=20+right*5;gain(x)}
+    S.rules=S.rules||{};S.rules[r.id]={best:Math.max(right,(done[r.id]||{}).best||0),n:r.q.length};checkAch();save();updTop();
+    $('#rres').innerHTML=`<div class="fb ${right===r.q.length?'ok':'bad'} pop"><div><b>${right} из ${r.q.length}${x?' · +'+x+' XP':''}</b><span>${right===r.q.length?'Отлично, правило усвоено!':'Перечитай таблицу и попробуй ещё раз.'}</span></div><button class="btn" id="ragain"><em>Ещё раз</em></button></div>`;
+    $('#ragain').onclick=()=>{vRules();scrollTo({top:0})}}})});
+  $('#rback').onclick=()=>{ruleOpen=null;vRules()};scrollTo({top:0});return}
+ const nd=RULES.filter(r=>done[r.id]).length;
+ $('#view').innerHTML=`<h2>Правила</h2><p class="mut">Главные устойчивые правила датского: короткое объяснение, таблица, примеры с озвучкой и мини-тест. За первое прохождение — 20 XP и ещё 5 XP за каждый верный ответ. Пройдено ${nd} из ${RULES.length}.</p>
+  <div class="grid sec">${RULES.map((r,i)=>{const d=done[r.id];return `<button class="tcard" data-r="${r.id}"><i>${i+1} · <span lang="da">${esc(r.da)}</span></i><b>${esc(r.n)}</b><span class="note">${esc(r.sum)}</span><i>${d?'Пройдено: '+d.best+' из '+d.n:'Не пройдено'}</i></button>`}).join('')}</div>`;
+ $$('[data-r]').forEach(b=>b.onclick=()=>{ruleOpen=b.dataset.r;vRules()})}
+
 /* ---------- навигация ---------- */
 function route(){const v=(location.hash||'#train').slice(1);$$('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
  if(v!=='train'&&sess)sess=null;
- if(v==='dict')vDict();else if(v==='progress')vProg();else if(!sess)vTrain()}
+ if(v==='dict')vDict();else if(v==='rules')vRules();else if(v==='progress')vProg();else if(!sess)vTrain()}
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b){e.preventDefault();speak(b.dataset.say,!!b.dataset.slow)}});
 document.addEventListener('keydown',e=>{if(!sess||document.querySelector('.modal'))return;
