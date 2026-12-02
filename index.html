@@ -34,6 +34,11 @@ a{color:inherit}
 .chip{background:light-dark(rgba(255,255,255,.75),rgba(0,0,0,.25));border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px;font-weight:600;white-space:nowrap}
 .chip.y{background:var(--yel);color:#1a1400;border-color:var(--yel)}
 #kit{position:absolute;right:max(4vw,12px);bottom:4px;height:150px;width:auto}
+#kit .ktail{transform-box:view-box;transform-origin:150px 212px;animation:swish 3.2s ease-in-out infinite}
+#kit .khead{transform-box:view-box;transform-origin:100px 118px;animation:tilt 9s ease-in-out infinite}
+@keyframes swish{0%,100%{transform:rotate(0)}25%{transform:rotate(9deg)}50%{transform:rotate(-4deg)}75%{transform:rotate(6deg)}}
+@keyframes tilt{0%,30%,100%{transform:rotate(0)}38%,50%{transform:rotate(-7deg)}62%,72%{transform:rotate(5deg)}80%{transform:rotate(0)}}
+.kname{position:absolute;right:calc(max(4vw,12px) + 112px);bottom:26px;background:light-dark(#fff,#2b1d25);color:var(--red);font-weight:900;font-size:15px;padding:4px 12px;border-radius:999px;border:2px solid var(--red);transform:rotate(-5deg);box-shadow:0 3px 0 light-dark(rgba(214,64,127,.25),rgba(0,0,0,.4));white-space:nowrap}
 #kit .eyes{transform-box:fill-box;transform-origin:center;animation:blink 6s infinite}
 @keyframes blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
 .paw{position:absolute;fill:var(--red);opacity:.18}
@@ -126,8 +131,8 @@ td.da{font-weight:700;font-size:17px}
 .note{font-size:14px;color:var(--mut)}
 details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .pop{animation:pop .35s ease}@keyframes pop{0%{transform:scale(.96);opacity:.4}100%{transform:none;opacity:1}}
-@media(prefers-reduced-motion:reduce){#kit .eyes{animation:none}.pop{animation:none}.xpline i{transition:none}}
-@media(max-width:600px){.hero{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.tin{padding-bottom:70px}#kit{height:96px}.tin{padding-right:110px}#sync{display:none}.pairs .opt{font-size:15px;padding:10px}}
+@media(prefers-reduced-motion:reduce){#kit .eyes,#kit .ktail,#kit .khead{animation:none}.pop{animation:none}.xpline i{transition:none}}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.tin{padding-bottom:70px}#kit{height:96px}.kname{right:calc(max(4vw,12px) + 70px);bottom:12px;font-size:13px;padding:3px 10px}.tin{padding-right:110px}#sync{display:none}.pairs .opt{font-size:15px;padding:10px}}
 .scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut);font-size:13px;font-weight:400}.stack td:empty{display:none}}
 </style>
@@ -136,12 +141,12 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
  <g id="kitBody"><ellipse cx="100" cy="223" rx="70" ry="6" fill="rgba(60,20,40,.15)"/>
-  <path d="M150 214 C188 214 194 176 170 166" stroke="#1f1b22" stroke-width="13" fill="none" stroke-linecap="round"/>
   <path d="M42 218 C30 160 52 112 100 108 C148 112 170 160 158 218 Z" fill="#1f1b22"/>
   <path d="M68 218 C62 168 74 124 100 120 C126 124 138 168 132 218 Z" fill="#fff"/>
   <rect x="76" y="150" width="21" height="66" rx="10" fill="#fff"/><rect x="103" y="150" width="21" height="66" rx="10" fill="#fff"/>
   <path d="M100 168V214" stroke="#eadde4" stroke-width="2"/>
   <ellipse cx="86" cy="215" rx="13" ry="7" fill="#fff" stroke="#eadde4"/><ellipse cx="114" cy="215" rx="13" ry="7" fill="#fff" stroke="#eadde4"/></g>
+ <g id="kitTail"><path d="M150 214 C188 214 194 176 170 166" stroke="#1f1b22" stroke-width="13" fill="none" stroke-linecap="round"/></g>
  <g id="kitHead"><path d="M50 66L46 12L90 40Z" fill="#1f1b22"/><path d="M150 66L154 12L110 40Z" fill="#1f1b22"/>
   <path d="M57 54L55 24L80 42Z" fill="#f6a9c6"/><path d="M143 54L145 24L120 42Z" fill="#f6a9c6"/>
   <ellipse cx="100" cy="76" rx="56" ry="48" fill="#1f1b22"/>
@@ -162,7 +167,8 @@ details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;alig
   </div>
   <svg class="paw" style="left:46%;top:18px;width:26px;transform:rotate(-20deg)" viewBox="0 0 26 26"><use href="#pawp"/></svg>
   <svg class="paw" style="left:56%;top:52px;width:22px;transform:rotate(12deg)" viewBox="0 0 26 26"><use href="#pawp"/></svg>
-  <svg id="kit" viewBox="0 0 200 230" role="img" aria-label="Котик"><use href="#kitBody"/><use href="#kitHead"/></svg>
+  <svg id="kit" viewBox="0 0 200 230" role="img" aria-label="Котик Ахиллесик"><use class="ktail" href="#kitTail"/><use href="#kitBody"/><use class="khead" href="#kitHead"/></svg>
+  <span class="kname">Ахиллесик</span>
   <div class="xpline"><i id="xpl" style="width:0"></i></div>
 </header>
 <nav class="tabs" aria-label="Разделы">
@@ -844,7 +850,7 @@ function finish(quit){const s=sess;S.sessions++;if(!quit&&s.bad===0&&s.items.len
  const tot=s.ok+s.bad,acc=tot?Math.round(s.ok*100/tot):0,A=allWords(),miss=[...new Set(s.miss)].map(i=>A.find(w=>w.id===i)).filter(Boolean);
  const up=s.up?{n:s.up,nm:lvName(s.up),t:topics().filter(t=>t.lvl===s.up)}:null;sess=null;
  $('#view').innerHTML=`<div class="sess"><div class="card pop" style="display:flex;flex-direction:column;gap:18px">
-  <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2>${quit?'Урок прерван':acc===100?'Fejlfrit, Kira! Урок без ошибок':'Урок окончен. Godt arbejde, Kira!'}</h2><svg viewBox="0 0 200 230" style="width:84px;flex:none" aria-hidden="true"><use href="#kitBody"/><use href="#kitHead"/></svg></div>
+  <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2>${quit?'Урок прерван':acc===100?'Fejlfrit, Kira! Урок без ошибок':'Урок окончен. Godt arbejde, Kira!'}</h2><svg viewBox="0 0 200 230" style="width:84px;flex:none" aria-hidden="true"><use href="#kitTail"/><use href="#kitBody"/><use href="#kitHead"/></svg></div>
   ${up?`<div class="kpi" style="background:var(--yel);color:#1a1400"><b>Кира, новый уровень ${up.n}: ${esc(up.nm[0])}</b><span style="color:#3a3000">${esc(up.nm[1])}${up.t.length?' · открыта тема «'+esc(up.t.map(t=>t.n).join('», «'))+'»':''}</span></div>`:''}
   <div class="kpis"><div class="kpi"><b>+${s.xp}</b><span>опыта</span></div><div class="kpi"><b>${acc}%</b><span>точность</span></div><div class="kpi"><b>${s.ok}/${tot}</b><span>верных ответов</span></div></div>
   ${miss.length?`<div><h3 style="margin-bottom:8px">Над этим стоит поработать</h3>${miss.map(w=>`<div class="row" style="padding:6px 0;border-top:1px solid var(--line)">${sayBtn(w.da,'sm')}<b lang="da">${esc(w.da)}</b><span class="mut">— ${esc(w.ru)}</span></div>`).join('')}</div>`:''}
