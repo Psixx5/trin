@@ -980,6 +980,17 @@ function vRules(){const done=S.rules||{};
   <div class="grid sec">${RULES.map((r,i)=>{const d=done[r.id];return `<button class="tcard" data-r="${r.id}"><i>${i+1} · <span lang="da">${esc(r.da)}</span></i><b>${esc(r.n)}</b><span class="note">${esc(r.sum)}</span><i>${d?'Пройдено: '+d.best+' из '+d.n:'Не пройдено'}</i></button>`}).join('')}</div>`;
  $$('[data-r]').forEach(b=>b.onclick=()=>{ruleOpen=b.dataset.r;vRules()})}
 
+/* ---------- приветствие для Киры (один раз на устройстве) ---------- */
+function showHello(){if(S.hello||document.querySelector('.hello'))return;
+ const m=document.createElement('div');m.className='modal hello';
+ const cat='<svg viewBox="0 0 200 230" style="width:120px;align-self:center" aria-hidden="true"><use href="#kitTail"/><use href="#kitBody"/><use href="#kitHead"/></svg>';
+ const step=(html,btns)=>{m.innerHTML=`<div class="card pop" role="dialog" aria-modal="true" style="text-align:center">${cat}${html}<div class="row c">${btns.map((b,i)=>`<button class="btn ${b[1]||''}" data-h="${i}">${esc(b[0])}</button>`).join('')}</div></div>`;
+  m.querySelectorAll('[data-h]').forEach(x=>x.onclick=()=>btns[+x.dataset.h][2]());m.querySelector('[data-h]').focus()};
+ const yes=()=>{S.hello='kira';save();step('<h2>Hej, Kirochka!</h2><p>Velkommen til Trin! Ахиллесик будет учить датский вместе с тобой. Lykke til!</p><p class="note">«Lykke til» — «удачи!»</p>',[['Начать','pri',()=>{m.remove();speak('Hej Kira! Velkommen til Trin.')}]])};
+ const no=()=>step('<h2>Хм…</h2><p>Ахиллесик подозрительно смотрит на тебя. Этот сайт сделан для Киры, но поучить датский можно и тебе.</p>',[['Всё равно посмотреть','',()=>m.remove()],['Ой, я всё-таки Кира','pri',yes]]);
+ step('<h2>Привет!</h2><p style="font-size:18px">Это приложение сделано специально для Кирочки.<br>Если ты Кирочка, то нажми «да».</p>',[['Да','pri',yes],['Нет','',no]]);
+ document.body.appendChild(m)}
+
 /* ---------- навигация ---------- */
 function route(){const v=(location.hash||'#train').slice(1);$$('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
  if(v!=='train'&&sess)sess=null;
@@ -992,7 +1003,7 @@ document.addEventListener('keydown',e=>{if(!sess||document.querySelector('.modal
 
 
 
-updTop();route();initCloud();
+updTop();route();initCloud();setTimeout(showHello,400);
 if(window.claude&&claude.use){
  claude.use('tts').then(t=>{if(t){T=t;if(!sess&&(location.hash||'#train')==='#train')vTrain()}}).catch(()=>{});
  claude.use('dictation').then(d=>{if(!d)return;D=d;if(REC!=='web')REC='dict';try{d.onPartial(({text})=>recH&&recH.p(text));d.onFinal(({text})=>recH&&recH.f(text));d.onState(({state,reason})=>recH&&recH.s(state,reason))}catch(e){}
