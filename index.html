@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Trin — датский язык</title>
+<title>Trin — датский для Киры</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a brisk, warm coach — short sentences, praise in Danish.
    IDEA: a Danish street sign / DSB ticket: flat red field, white bold lettering.
@@ -14,26 +14,30 @@
    COLOUR and TYPE: Danish red dominant, white/charcoal support, butter yellow accent for XP; Archivo 800 + Archivo.
    LAYOUT: red band header, sticky tabs, one column of cards up to 1080px; stacks under 600px. */
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#121212);--ink:light-dark(#171515,#f2eee8);--mut:light-dark(#6a6460,#a59f98);
---card:light-dark(#ffffff,#1c1b1a);--soft:light-dark(#f6f2ee,#242220);--line:light-dark(#e7e1da,#34312e);
---red:#C8102E;--red2:light-dark(#a50d26,#e0324c);--yel:#F2B705;--ok:light-dark(#18794e,#3fbf7f);--okbg:light-dark(#e6f4ec,#14291e);
+--bg:light-dark(#fffafc,#1c1318);--ink:light-dark(#2e1c26,#fbeef4);--mut:light-dark(#8b6c7c,#c6a9b8);
+--card:light-dark(#ffffff,#271b22);--soft:light-dark(#fff0f6,#34232d);--line:light-dark(#f5d9e6,#4a3240);
+--red:light-dark(#d6407f,#ff86ba);--red2:light-dark(#b8306a,#ffa3cc);--on:light-dark(#ffffff,#2a0f1d);--yel:#FFC83D;
+--pinkbg:light-dark(#ffd7e8,#3b2231);--sun:light-dark(#fff2b8,#4a3a1c);--ok:light-dark(#18794e,#3fbf7f);--okbg:light-dark(#e6f4ec,#14291e);
 --bad:light-dark(#b3261e,#ff7a70);--badbg:light-dark(#fbe9e7,#2d1715)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
 h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px}
 button,input,select,textarea{font:inherit;color:inherit}
 a{color:inherit}
-.top{background:var(--red);color:#fff;position:relative;overflow:hidden;padding:22px max(5vw,16px) 0}
-.tin{max-width:1080px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;position:relative;z-index:1;padding-bottom:84px}
+.top{background:radial-gradient(circle at 88% 120%,var(--sun) 0 150px,transparent 151px),var(--pinkbg);color:var(--ink);position:relative;overflow:hidden;padding:22px max(5vw,16px) 0}
+.tin{max-width:1080px;padding-right:min(190px,32vw);margin:0 auto;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:flex-end;justify-content:space-between;position:relative;z-index:1;padding-bottom:84px}
 .brand b{display:block;font-size:clamp(40px,6vw,56px);font-weight:800;letter-spacing:-.02em;line-height:1}
-.brand span{font-size:16px;opacity:.9}
+.brand b{color:var(--red)}.brand span{font-size:16px;color:var(--mut);font-weight:700}
 .stats{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:6px 13px;font-size:14px;font-weight:600;white-space:nowrap}
+.chip{background:light-dark(rgba(255,255,255,.75),rgba(0,0,0,.25));border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:14px;font-weight:600;white-space:nowrap}
 .chip.y{background:var(--yel);color:#1a1400;border-color:var(--yel)}
-#houses{position:absolute;right:max(5vw,16px);bottom:0;height:96px;width:auto;max-width:90%}
-.xpline{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(0,0,0,.25);z-index:2}.xpline i{display:block;height:100%;background:var(--yel);transition:width .5s}
+#kit{position:absolute;right:max(4vw,12px);bottom:4px;height:150px;width:auto}
+#kit .eyes{transform-box:fill-box;transform-origin:center;animation:blink 6s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+.paw{position:absolute;fill:var(--red);opacity:.18}
+.xpline{position:absolute;left:0;right:0;bottom:0;height:5px;background:light-dark(rgba(214,64,127,.15),rgba(0,0,0,.3));z-index:2}.xpline i{display:block;height:100%;background:var(--yel);transition:width .5s}
 .tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:4px;padding:0 max(5vw,16px);overflow-x:auto}
 .tabs a{flex:none;text-decoration:none;font-weight:700;padding:14px 14px 12px;border-bottom:3px solid transparent;color:var(--mut)}
 .tabs a.on{color:var(--ink);border-color:var(--red)}
@@ -46,7 +50,7 @@ main{max-width:1080px;margin:0 auto;padding:28px max(5vw,16px) 80px}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row.c{justify-content:center}
 .btn{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:9px 18px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center}
 .btn:hover{border-color:var(--ink)}
-.btn.pri{background:var(--red);border-color:var(--red);color:#fff}.btn.pri:hover{background:var(--red2)}
+.btn.pri{background:var(--red);border-color:var(--red);color:var(--on)}.btn.pri:hover{background:var(--red2)}
 .btn.link{border:0;background:none;color:var(--mut);text-decoration:underline;padding:8px}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 .btn svg{width:18px;height:18px;flex:none}
@@ -75,13 +79,13 @@ label{font-size:14px;font-weight:600;display:block;margin-bottom:5px}
 .qh{font-weight:700;color:var(--mut);font-size:15px}
 .qw{font-size:clamp(34px,6vw,50px);font-weight:800;line-height:1.08;display:flex;flex-wrap:wrap;align-items:center;gap:12px;overflow-wrap:anywhere}
 .qs{font-size:19px;color:var(--mut)}
-.say{width:48px;height:48px;border-radius:50%;border:0;background:var(--red);color:#fff;cursor:pointer;display:inline-grid;place-items:center;flex:none}
+.say{width:48px;height:48px;border-radius:50%;border:0;background:var(--red);color:var(--on);cursor:pointer;display:inline-grid;place-items:center;flex:none}
 .say svg{width:22px;height:22px}.say.big{width:96px;height:96px}.say.big svg{width:42px;height:42px}
 .say.sm{width:36px;height:36px;background:var(--soft);color:var(--ink)}.say.sm svg{width:16px;height:16px}
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opt{min-height:58px;text-align:left;border:1.5px solid var(--line);border-bottom-width:4px;background:var(--card);border-radius:14px;padding:12px 14px;cursor:pointer;font-size:17px;font-weight:600;display:flex;gap:10px;align-items:center}
 .opt:hover{border-color:var(--ink)}
-.opt kbd{font:600 12px Archivo;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 6px;flex:none}
+.opt kbd{font:600 12px Nunito,sans-serif;color:var(--mut);border:1px solid var(--line);border-radius:6px;padding:1px 6px;flex:none}
 .opt.ok{border-color:var(--ok);background:var(--okbg)}.opt.bad{border-color:var(--bad);background:var(--badbg)}
 .opt.done{opacity:.35;pointer-events:none;border-color:var(--ok)}.opt.pick{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
 .pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pairs>div{display:flex;flex-direction:column;gap:10px}
@@ -91,7 +95,7 @@ label{font-size:14px;font-weight:600;display:block;margin-bottom:5px}
 .flip{background:var(--soft);border-radius:14px;padding:16px}
 .fb{position:sticky;bottom:0;margin-top:18px;border-radius:16px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
 .fb.ok{background:var(--okbg);color:var(--ok)}.fb.bad{background:var(--badbg);color:var(--bad)}
-.fb b{font-size:20px;display:block}.fb span{color:var(--ink)}
+.fb b{font-size:20px;display:block}.fb>div{flex:1 1 200px}.kh{width:52px;height:52px;flex:none}.fb span{color:var(--ink)}
 .fb .btn{background:currentColor;border-color:transparent}.fb .btn em{color:var(--bg);font-style:normal}
 .big{font-size:clamp(40px,7vw,64px);font-weight:800;line-height:1}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
@@ -105,7 +109,7 @@ td.da{font-weight:700;font-size:17px}
 .ladder{display:flex;flex-direction:column;gap:6px}
 .step{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px;border-radius:12px;background:var(--soft)}
 .step .n{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--card);border:1.5px solid var(--line)}
-.step.done .n{background:var(--red);color:#fff;border-color:var(--red)}.step.cur{outline:2px solid var(--red)}
+.step.done .n{background:var(--red);color:var(--on);border-color:var(--red)}.step.cur{outline:2px solid var(--red)}
 .step small{display:block;color:var(--mut);font-size:13px}.step .xp{font-size:14px;color:var(--mut);white-space:nowrap}
 .days{display:flex;flex-direction:column;gap:7px}.day{display:grid;grid-template-columns:44px minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:14px}.day .meter{margin:0;height:14px}.day b{text-align:right;font-weight:600}
 .ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
@@ -122,20 +126,43 @@ td.da{font-weight:700;font-size:17px}
 .note{font-size:14px;color:var(--mut)}
 details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
 .pop{animation:pop .35s ease}@keyframes pop{0%{transform:scale(.96);opacity:.4}100%{transform:none;opacity:1}}
-@media(prefers-reduced-motion:reduce){.pop{animation:none}.xpline i{transition:none}}
-@media(max-width:600px){.hero{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.tin{padding-bottom:70px}#houses{height:70px}#sync{display:none}.pairs .opt{font-size:15px;padding:10px}}
+@media(prefers-reduced-motion:reduce){#kit .eyes{animation:none}.pop{animation:none}.xpline i{transition:none}}
+@media(max-width:600px){.hero{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.tin{padding-bottom:70px}#kit{height:96px}.tin{padding-right:110px}#sync{display:none}.pairs .opt{font-size:15px;padding:10px}}
 .scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut);font-size:13px;font-weight:400}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <g id="kitBody"><ellipse cx="100" cy="223" rx="70" ry="6" fill="rgba(60,20,40,.15)"/>
+  <path d="M150 214 C188 214 194 176 170 166" stroke="#1f1b22" stroke-width="13" fill="none" stroke-linecap="round"/>
+  <path d="M42 218 C30 160 52 112 100 108 C148 112 170 160 158 218 Z" fill="#1f1b22"/>
+  <path d="M68 218 C62 168 74 124 100 120 C126 124 138 168 132 218 Z" fill="#fff"/>
+  <rect x="76" y="150" width="21" height="66" rx="10" fill="#fff"/><rect x="103" y="150" width="21" height="66" rx="10" fill="#fff"/>
+  <path d="M100 168V214" stroke="#eadde4" stroke-width="2"/>
+  <ellipse cx="86" cy="215" rx="13" ry="7" fill="#fff" stroke="#eadde4"/><ellipse cx="114" cy="215" rx="13" ry="7" fill="#fff" stroke="#eadde4"/></g>
+ <g id="kitHead"><path d="M50 66L46 12L90 40Z" fill="#1f1b22"/><path d="M150 66L154 12L110 40Z" fill="#1f1b22"/>
+  <path d="M57 54L55 24L80 42Z" fill="#f6a9c6"/><path d="M143 54L145 24L120 42Z" fill="#f6a9c6"/>
+  <ellipse cx="100" cy="76" rx="56" ry="48" fill="#1f1b22"/>
+  <path d="M100 32C104 50 110 62 132 74C152 86 150 112 122 124L78 124C50 112 48 86 68 74C90 62 96 50 100 32Z" fill="#fff"/>
+  <ellipse cx="78" cy="76" rx="14" ry="12" fill="#1f1b22"/><ellipse cx="122" cy="76" rx="14" ry="12" fill="#1f1b22"/>
+  <g class="eyes"><ellipse cx="78" cy="77" rx="9.5" ry="8.5" fill="#b4c06c"/><ellipse cx="122" cy="77" rx="9.5" ry="8.5" fill="#b4c06c"/>
+   <ellipse cx="78" cy="77" rx="3.4" ry="7" fill="#141217"/><ellipse cx="122" cy="77" rx="3.4" ry="7" fill="#141217"/>
+   <circle cx="81" cy="73.5" r="2" fill="#fff"/><circle cx="125" cy="73.5" r="2" fill="#fff"/></g>
+  <path d="M93 96L107 96L100 104Z" fill="#f2a0bd"/>
+  <path d="M100 104V108M100 108Q94 113 89 109M100 108Q106 113 111 109" stroke="#c98aa2" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M86 104L38 96M86 108L36 110M114 104L162 96M114 108L164 110" stroke="#d9ccd3" stroke-width="1.4" stroke-linecap="round"/></g>
+ <path id="pawp" d="M12 14c-4 0-8 3-8 6s3 4 8 4 8-1 8-4-4-6-8-6zM4 11a2.6 3.3 0 1 0 0 .1zM9 7a2.6 3.3 0 1 0 0 .1zM16 7a2.6 3.3 0 1 0 0 .1zM21 11a2.6 3.3 0 1 0 0 .1z"/>
+</defs></svg>
 <header class="top">
   <div class="tin">
-    <div class="brand"><b>Trin</b><span>датский шаг за шагом</span></div>
+    <div class="brand"><b>Trin</b><span>датский для Киры · шаг за шагом</span></div>
     <div class="stats" id="stats"></div>
   </div>
-  <svg id="houses" viewBox="0 0 560 120" aria-hidden="true"></svg>
+  <svg class="paw" style="left:46%;top:18px;width:26px;transform:rotate(-20deg)" viewBox="0 0 26 26"><use href="#pawp"/></svg>
+  <svg class="paw" style="left:56%;top:52px;width:22px;transform:rotate(12deg)" viewBox="0 0 26 26"><use href="#pawp"/></svg>
+  <svg id="kit" viewBox="0 0 200 230" role="img" aria-label="Котик"><use href="#kitBody"/><use href="#kitHead"/></svg>
   <div class="xpline"><i id="xpl" style="width:0"></i></div>
 </header>
 <nav class="tabs" aria-label="Разделы">
@@ -611,7 +638,7 @@ function gain(x){const d=today();if(S.last!==d){S.streak=S.last===yday()?S.strea
  const before=level();S.xp+=x;S.days[d]=(S.days[d]||0)+x;if(level()>before&&sess)sess.up=level()}
 function grade(id,ok){const p=S.prog[id]||{b:0,ok:0,bad:0};if(ok){p.b=Math.min(6,p.b+1);p.ok++}else{p.b=Math.max(0,p.b-2);p.bad++}
  p.due=Date.now()+INT[p.b]*864e5;p.last=Date.now();S.prog[id]=p}
-function checkAch(){const got=[];for(const [k,n,,f] of ACH)if(!S.ach.includes(k)&&f(S)){S.ach.push(k);got.push(n)}if(got.length)toast('Новое достижение: '+got.join(', '))}
+function checkAch(){const got=[];for(const [k,n,,f] of ACH)if(!S.ach.includes(k)&&f(S)){S.ach.push(k);got.push(n)}if(got.length)toast('Кира, новое достижение: '+got.join(', '))}
 
 function updTop(){const n=level(),[da,ru]=lvName(n),lo=need(n),hi=need(n+1),dx=S.days[today()]||0;
  const st=(S.last===today()||S.last===yday())?S.streak:0;
@@ -676,7 +703,7 @@ function vTrain(){const s=stat(),dx=S.days[today()]||0,pct=Math.min(100,Math.rou
  const recNote=REC==='web'?'датское распознавание':REC?'проверка по звучанию':'самопроверка';
  $('#view').innerHTML=`
  <div class="hero">
-  <div><h2>${dx>=S.set.goal?'Цель на сегодня выполнена. Flot!':'Готов к уроку? Lad os gå!'}</h2>
+  <div><h2>${dx>=S.set.goal?'Цель на сегодня выполнена. Flot, Kira!':'Hej, Kira! Готова к уроку?'}</h2>
    <p class="mut">Выбери тему и режим ниже или сразу начни смешанный урок. Слова, которые пора повторить, попадут в урок первыми.</p>
    <div class="row"><button class="btn pri" id="go">Начать урок</button>${s.due?`<button class="btn" id="rev">Повторить ${s.due} сл.</button>`:''}</div></div>
   <div class="card goal"><div class="ring" style="--p:${pct}"><b>${pct}%</b></div>
@@ -785,7 +812,7 @@ function bindQ(it,w){
      sess.done=true;showFb(true,okN===it.ws.length?'Alle par! Все пары без ошибок':'Готово · ошибок: '+(it.ws.length-okN),'',x)}}
    else{it.bad.add(sel.dataset.l);it.bad.add(b.dataset.r);b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),500)}})}}
 
-const PRAISE=['Rigtigt!','Godt klaret!','Flot!','Super!','Perfekt!'];
+const PRAISE=['Rigtigt!','Godt klaret, Kira!','Flot, Kira!','Super!','Perfekt!','Dygtig pige!'];
 function answer(ok,o={}){if(sess.done)return;sess.done=true;const w=cur().w;let x=0;
  grade(w.id,ok);
  if(ok){sess.ok++;sess.combo++;x=(o.xp??10)+(sess.combo>=3?3:0);gain(x);sess.xp+=x;if(o.pron)S.pron++}
@@ -793,15 +820,15 @@ function answer(ok,o={}){if(sess.done)return;sess.done=true;const w=cur().w;let 
  save();updTop();
  if(o.skipFb)return next();
  showFb(ok,ok?(o.msg?PRAISE[Math.floor(Math.random()*PRAISE.length)]:PRAISE[Math.floor(Math.random()*PRAISE.length)]):'Не совсем',(ok?(o.msg||''):'Правильно: '+(o.right||w.da))+(['rev','type','listen'].includes(cur().type)&&trText(w)?(ok?(o.msg?'  ':'')+w.da+'  ':'  ')+trText(w):''),x)}
-function showFb(ok,title,sub,x){$('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'} pop"><div><b>${esc(title)}${x?' +'+x+' XP':''}</b>${sub?`<span>${esc(sub)}</span>`:''}</div>
+function showFb(ok,title,sub,x){$('#fb').innerHTML=`<div class="fb ${ok?'ok':'bad'} pop"><svg class="kh" viewBox="38 6 124 124" aria-hidden="true"><use href="#kitHead"/></svg><div><b>${esc(title)}${x?' +'+x+' XP':''}</b>${sub?`<span>${esc(sub)}</span>`:''}</div>
  <button class="btn" id="nx"><em>Дальше</em></button></div>`;$('#nx').onclick=next;$('#nx').focus()}
 function next(){sess.i++;if(sess.i>=sess.items.length)finish();else renderQ()}
 function finish(quit){const s=sess;S.sessions++;if(!quit&&s.bad===0&&s.items.length>=5)S.perfect=true;checkAch();save();updTop();
  const tot=s.ok+s.bad,acc=tot?Math.round(s.ok*100/tot):0,A=allWords(),miss=[...new Set(s.miss)].map(i=>A.find(w=>w.id===i)).filter(Boolean);
  const up=s.up?{n:s.up,nm:lvName(s.up),t:topics().filter(t=>t.lvl===s.up)}:null;sess=null;
  $('#view').innerHTML=`<div class="sess"><div class="card pop" style="display:flex;flex-direction:column;gap:18px">
-  <h2>${quit?'Урок прерван':acc===100?'Fejlfrit! Урок без ошибок':'Урок окончен. Godt arbejde!'}</h2>
-  ${up?`<div class="kpi" style="background:var(--yel);color:#1a1400"><b>Новый уровень ${up.n}: ${esc(up.nm[0])}</b><span style="color:#3a3000">${esc(up.nm[1])}${up.t.length?' · открыта тема «'+esc(up.t.map(t=>t.n).join('», «'))+'»':''}</span></div>`:''}
+  <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2>${quit?'Урок прерван':acc===100?'Fejlfrit, Kira! Урок без ошибок':'Урок окончен. Godt arbejde, Kira!'}</h2><svg viewBox="0 0 200 230" style="width:84px;flex:none" aria-hidden="true"><use href="#kitBody"/><use href="#kitHead"/></svg></div>
+  ${up?`<div class="kpi" style="background:var(--yel);color:#1a1400"><b>Кира, новый уровень ${up.n}: ${esc(up.nm[0])}</b><span style="color:#3a3000">${esc(up.nm[1])}${up.t.length?' · открыта тема «'+esc(up.t.map(t=>t.n).join('», «'))+'»':''}</span></div>`:''}
   <div class="kpis"><div class="kpi"><b>+${s.xp}</b><span>опыта</span></div><div class="kpi"><b>${acc}%</b><span>точность</span></div><div class="kpi"><b>${s.ok}/${tot}</b><span>верных ответов</span></div></div>
   ${miss.length?`<div><h3 style="margin-bottom:8px">Над этим стоит поработать</h3>${miss.map(w=>`<div class="row" style="padding:6px 0;border-top:1px solid var(--line)">${sayBtn(w.da,'sm')}<b lang="da">${esc(w.da)}</b><span class="mut">— ${esc(w.ru)}</span></div>`).join('')}</div>`:''}
   <div class="row"><button class="btn pri" id="again">Ещё урок</button>${miss.length?'<button class="btn" id="fix">Повторить ошибки</button>':''}<button class="btn" id="home">К темам</button></div></div></div>`;
@@ -857,7 +884,7 @@ function vDict(){const T0=topics(),own=[...new Set(S.custom.map(c=>c.topic||'М�
 function vProg(){const s=stat(),n=level(),T0=topics(),st=(S.last===today()||S.last===yday())?S.streak:0;
  const d7=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return{d:today(d),w:d.toLocaleDateString('ru-RU',{weekday:'short'}),x:S.days[today(d)]||0}}),mx=Math.max(S.set.goal,...d7.map(d=>d.x));
  const top=Math.max(LV.length,n+1);
- $('#view').innerHTML=`<div class="hero"><div><div class="note">Твой уровень</div><div class="big">${n} · <span lang="da">${esc(lvName(n)[0])}</span></div>
+ $('#view').innerHTML=`<div class="hero"><div><div class="note">Кира, твой уровень</div><div class="big">${n} · <span lang="da">${esc(lvName(n)[0])}</span></div>
   <p class="mut" style="margin:6px 0 10px">${esc(lvName(n)[1])} · ${S.xp} XP всего, до уровня ${n+1} осталось ${need(n+1)-S.xp} XP</p>
   <div class="meter y" style="height:12px"><i style="width:${(S.xp-need(n))*100/(need(n+1)-need(n))}%"></i></div></div>
   <div class="kpis"><div class="kpi"><b>${st}</b><span>дней подряд</span></div><div class="kpi"><b>${s.learned}</b><span>слов выучено из ${s.total}</span></div>
@@ -886,8 +913,8 @@ function vProg(){const s=stat(),n=level(),T0=topics(),st=(S.last===today()||S.la
   <p class="note">Озвучка: ${Object.keys(AUD).length&&!S.set.voice&&!isNat(daVoice)?'записанная озвучка для встроенных слов, для своих — '+(useSys()?'голос системы':'голос не найден'):useSys()?'датский голос системы ('+esc(daVoice.name)+')':T?'голос Claude':'датский голос не найден'}. Произношение: ${REC==='whisper'?'Whisper на компьютере, датский':REC==='web'?'датское распознавание браузера (если не сработает — Whisper)':REC==='dict'?'распознавание Claude на английском, сравнение по звучанию':'самопроверка'}.</p></div>`;
  $('#sg').onchange=e=>{S.set.goal=+e.target.value;save();updTop()};
  $('#sr').oninput=e=>{S.set.rate=+e.target.value;$('#srv').textContent=S.set.rate};$('#sr').onchange=save;
- $('#sv').onchange=e=>{S.set.voice=e.target.value;pickVoice();save();vProg();speak('Hej! Velkommen til Trin.')};
- $('#sa').onchange=e=>{S.set.auto=e.target.checked;save()};$('#test').onclick=()=>speak('Hej! Velkommen til Trin.');
+ $('#sv').onchange=e=>{S.set.voice=e.target.value;pickVoice();save();vProg();speak('Hej Kira! Velkommen til Trin.')};
+ $('#sa').onchange=e=>{S.set.auto=e.target.checked;save()};$('#test').onclick=()=>speak('Hej Kira! Velkommen til Trin.');
  if($('#sasr')){$('#sasr').onchange=e=>{const v=e.target.value;if(v==='chrome'){S.set.asr='chrome';REC='web'}else{S.set.asr='whisper';S.set.wm=v.split(':')[1];REC='whisper'}save();vProg()};
   $('#skm').onchange=e=>{S.set.keepMic=e.target.checked;if(!e.target.checked)dropMic();save()};
   $('#wpre').onclick=()=>{if(S.set.asr==='chrome'){toast('Сейчас выбрано распознавание Chrome');return}ensureModel().catch(()=>{})}}
@@ -926,7 +953,7 @@ function vRules(){const done=S.rules||{};
     $('#ragain').onclick=()=>{vRules();scrollTo({top:0})}}})});
   $('#rback').onclick=()=>{ruleOpen=null;vRules()};scrollTo({top:0});return}
  const nd=RULES.filter(r=>done[r.id]).length;
- $('#view').innerHTML=`<h2>Правила</h2><p class="mut">Главные устойчивые правила датского: короткое объяснение, таблица, примеры с озвучкой и мини-тест. За первое прохождение — 20 XP и ещё 5 XP за каждый верный ответ. Пройдено ${nd} из ${RULES.length}.</p>
+ $('#view').innerHTML=`<h2>Правила</h2><p class="mut">Кира, здесь главные устойчивые правила датского: короткое объяснение, таблица, примеры с озвучкой и мини-тест. За первое прохождение — 20 XP и ещё 5 XP за каждый верный ответ. Пройдено ${nd} из ${RULES.length}.</p>
   <div class="grid sec">${RULES.map((r,i)=>{const d=done[r.id];return `<button class="tcard" data-r="${r.id}"><i>${i+1} · <span lang="da">${esc(r.da)}</span></i><b>${esc(r.n)}</b><span class="note">${esc(r.sum)}</span><i>${d?'Пройдено: '+d.best+' из '+d.n:'Не пройдено'}</i></button>`}).join('')}</div>`;
  $$('[data-r]').forEach(b=>b.onclick=()=>{ruleOpen=b.dataset.r;vRules()})}
 
@@ -940,13 +967,7 @@ document.addEventListener('keydown',e=>{if(!sess||document.querySelector('.modal
  if(e.key==='Enter'&&$('#nx')&&document.activeElement!==$('#nx')){e.preventDefault();next();return}
  if(/^[1-4]$/.test(e.key)&&document.activeElement.tagName!=='INPUT'){const o=$$('.opt[data-ok]')[+e.key-1];if(o&&!o.disabled)o.click()}});
 
-/* Нюхавн в шапке */
-{const C=['#F2B705','#F6EBDD','#335C67','#E9A23B','#FFFFFF','#9E2A2B','#F4D35E','#E0C9A6'];let h='';
- for(let i=0;i<8;i++){const x=i*70,hh=50+((i*37)%40),c=C[i],t=120-hh;
-  h+=`<path d="M${x+1} 120V${t}L${x+35} ${t-24}L${x+69} ${t}V120Z" fill="${c}"/><path d="M${x+1} ${t}L${x+35} ${t-24}L${x+69} ${t}" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/>`;
-  for(let r=0;r<Math.floor((hh-24)/22);r++)for(let k=0;k<3;k++)h+=`<rect x="${x+12+k*18}" y="${t+10+r*22}" width="10" height="13" rx="1.5" fill="rgba(25,20,20,.55)"/>`;
-  h+=`<rect x="${x+29}" y="106" width="12" height="14" fill="rgba(25,20,20,.6)"/>`}
- $('#houses').innerHTML=h}
+
 
 updTop();route();initCloud();
 if(window.claude&&claude.use){
