@@ -818,7 +818,7 @@ function renderQ(){recEnd();if(mineURL){URL.revokeObjectURL(mineURL);mineURL=nul
  else if(it.type==='listen')h=`<div class="qh">Послушай и выбери перевод</div><div class="row">${sayBtn(w.da,'big')}<button class="btn" data-say="${esc(w.da)}" data-slow="1">Медленнее</button></div>${optsHTML(w,'ru')}`;
  else if(it.type==='type')h=`<div class="qh">Напиши по-датски</div>${picHTML(w,'big')}<div class="qw">${esc(w.ru)}</div>
   <form id="tf" class="row"><input type="text" id="ti" lang="da" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ответ по-датски" style="flex:1 1 220px">
-  <button class="btn pri">Проверить</button></form><div class="letters">${['æ','ø','å'].map(c=>`<button type="button" data-ch="${c}">${c}</button>`).join('')}</div>
+  <button class="btn pri">Проверить</button></form><div class="letters" style="align-items:center"><span class="note">Датские буквы, если нужны:</span>${['æ','ø','å'].map(c=>`<button type="button" data-ch="${c}">${c}</button>`).join('')}</div>
   ${w.g?`<div class="note">Артикль писать не нужно</div>`:''}`;
  else if(it.type==='pron')h=`<div class="qh">Скажи по-датски</div>${picHTML(w,'big')}<div class="qw" lang="da">${esc(w.da)} ${sayBtn(w.da)}</div>${trHTML(w)}<div class="qs">${esc(w.ru)}</div>
   ${REC?`<div class="row c"><button class="btn pri mic" id="mic">${MIC} Сказать</button></div><div class="heard" id="heard">Нажми «Сказать» и произнеси фразу</div>
